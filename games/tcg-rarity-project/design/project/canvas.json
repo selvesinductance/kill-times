@@ -1,0 +1,68 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Kabuken.dc.html": {
+      "h": 440,
+      "title": "C 株券型",
+      "w": 900,
+      "x": 0,
+      "y": 560
+    },
+    "Main.dc.html": {
+      "h": 440,
+      "title": "A 王道TCG型",
+      "w": 900,
+      "x": 0,
+      "y": 0
+    },
+    "NameFirst.dc.html": {
+      "h": 440,
+      "title": "D 名前が主役型",
+      "w": 1180,
+      "x": 980,
+      "y": 560
+    },
+    "Ticker.dc.html": {
+      "h": 440,
+      "title": "B 銘柄ティッカー型",
+      "w": 1460,
+      "x": 980,
+      "y": 0
+    },
+    "Samples.dc.html": {
+      "x": 0,
+      "y": 1120,
+      "w": 2800,
+      "h": 2370,
+      "title": "B 見本いろいろ"
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-10T08:25:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "notes": {
+    "heading": {
+      "kind": "title1",
+      "maxW": 1880,
+      "text": "カードレイアウト案（4案）",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Ticker.dc.html",
+    "Kabuken.dc.html",
+    "NameFirst.dc.html",
+    "Samples.dc.html"
+  ],
+  "pages": [],
+  "title": "カードレイアウト案"
+}

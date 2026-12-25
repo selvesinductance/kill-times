@@ -1,0 +1,40 @@
+/* 設定 */
+.stg { display: flex; flex-direction: column; gap: 14px; max-width: 720px; }
+.stg .tile { gap: 10px; }
+.rst {
+  align-self: flex-start; height: 48px; padding: 0 24px !important; border: 2px solid var(--dnc) !important; color: var(--dnc);
+  background: transparent; font-size: 16px;
+}
+#lobby .ttl { border-color: var(--tx) !important; color: var(--tx); }
+#bNew, .rst { touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+#title #bNew.holding, #lobby .rst.holding {
+  background-image: linear-gradient(var(--hd),var(--hd)); background-repeat: no-repeat; background-size: 0 100%;
+  animation: holdFill 1.8s linear .2s forwards;
+}
+#title #bNew.holding { --hd:rgba(255,255,255,.32); }
+#lobby .rst.holding { --hd:color-mix(in srgb,var(--dnc) 32%,transparent); }
+@keyframes holdFill {
+  to { background-size: 100% 100%; }
+} /* 長押し（2秒）：左から色が満ちる（v3.02） */
+.rstRow { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; } /* リセットするの右に「所持金を残す」（v2.75） */
+.chk { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; cursor: pointer; min-height: 44px; }
+.chk input { width: 20px; height: 20px; margin: 0; accent-color: var(--gk); cursor: pointer; }
+.kp [hidden] { display: none; }
+@media (max-width:760px) {
+  .rstRow .rst { flex: 1; }
+}
+.kp { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.kp span { border-radius: var(--r); padding: 3px 10px; background: var(--rw); }
+.kp span.l { background: var(--hit); }
+.kp em { font-style: normal; color: var(--sb); width: 56px; }
+#lToast {
+  position: fixed; left: 50%; bottom: 24px; width: max-content; max-width: min(calc(100vw - 24px),600px); box-sizing: border-box;
+  transform: translateX(-50%); z-index: 30; background: #1B1B1F; color: #fff; border-radius: var(--r); padding: 10px 16px;
+  font: 700 14px/1.4 "Noto Sans JP",sans-serif; box-shadow: 0 8px 24px rgba(0,0,0,.3); pointer-events: none; opacity: 0; transition: opacity .3s;
+}
+#lToast.on { opacity: 1; }
+#lToast b { color: #FFC857; margin-right: 6px; }
+@media (max-width:760px) {
+  #lToast { bottom: 120px; }
+  .stockOn #lToast { bottom: 136px; }
+}

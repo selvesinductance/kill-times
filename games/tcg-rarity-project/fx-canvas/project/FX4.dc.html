@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>演出の候補 4：状態</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:"Noto Sans JP",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+button{font:inherit;cursor:pointer}
+a{color:#7A4A00}a:hover{color:#1B1B1F}
+</style>
+</helmet>
+<div style="min-height: 1636px; box-sizing: border-box; padding: 48px; background: #D9D4CA; color: #1B1B1F; display: flex; flex-direction: column; gap: 32px">
+  <div><b style="font-size: 24px; font-weight: 900">演出の候補 4：状態</b>
+    <p style="margin: 6px 0 0; font-size: 16px">カードの状態（いたみ具合や売られ方）を、そのままカードの見た目にしたもの。絵は試作のカードの描き方そのままに、ちがうところだけ描きかえた</p></div>
+  <div style="display: grid; grid-template-columns: repeat(4, 250px); gap: 48px 56px">
+    <div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx4-gem.png" alt="ジェムミント" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">ジェムミント</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">完璧よりさらに上。全体につやが走り、きらきらが光っている</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx4-mint.png" alt="ミント" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">ミント</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">新品そのまま。つやが少し走っている</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx4-nm.png" alt="ニアミント" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">ニアミント</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">ほぼ新品。右上の角に、よく見ないとわからない小さな白い欠けが1つ</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx4-ex.png" alt="エクセレント" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">エクセレント</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">4つの角が少し白くすれて、細い傷が1本</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx4-vg.png" alt="ベリーグッド" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">ベリーグッド</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">角とふちが白くすれて、傷が数本。左下の角に小さな折れ目</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx4-good.png" alt="グッド" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">グッド</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">全体が少し黄ばみ、横に折れ目。ふちのすれと傷が多い</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx4-fair.png" alt="フェア" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">フェア</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">かなり黄ばみ、折れ目が2本、コーヒーのしみ。右上の角が折れて、左のふちが破れている</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx4-sepia.png" alt="セピア" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">セピア</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">古い写真のように、全体がセピア色。まわりが暗く、細かい粒が見える</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx4-normal-wake.png" alt="訳あり" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">訳あり</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">没。黄色いシールをやめて、ふつうの見た目に戻した</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx4-normal-bkyu.png" alt="B級品" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">B級品</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">没。色むら・二重の略号・はんこをやめて、ふつうの見た目に戻した</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx4-normal-outlet.png" alt="アウトレット" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">アウトレット</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">没。値札をやめて、ふつうの見た目に戻した</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <div style="position: relative; width: 250px; height: 350px"><div style="position: absolute; inset: 0; border: 2px dashed #8A8A90; border-radius: 14px; box-sizing: border-box"></div><img src="./fx4-kikaku.png" alt="規格外" width="250" height="300" style="position: absolute; left: 0; top: 0; display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))"></div>
+      <div><b style="font-size: 18px">規格外（おまけ）</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">候補のリストにはなかったが、同じ仲間なので足した。縦がふつうより短い（350 → 300）。点線はふつうの大きさ</p></div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1636}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

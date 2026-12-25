@@ -1,0 +1,147 @@
+#hud {
+  position: fixed; inset: 0; z-index: 5; pointer-events: none; --fs:16px; --fs-h:40px; font: 700 var(--fs)/1.4 "Noto Sans JP",system-ui,sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+/* 対戦シーンは、角丸 12px、文字は Noto Sans JP で 16px（太さ 700）にそろえる。大きい文字は勝ち負けと「シンクロ！」だけで 40px（太さ 900） */
+#hud .num { font-family: inherit; }
+#hud .btn { border-radius: var(--r); font-size: var(--fs); font-weight: 700; }
+#score {
+  position: absolute; top: 12px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; background: var(--ink);
+  border-radius: var(--r); padding: 8px 16px; box-shadow: 0 6px 20px rgba(0,0,0,.4); white-space: nowrap; max-width: calc(100% - 120px);
+}
+#score .who { font-size: var(--fs); overflow: hidden; text-overflow: ellipsis; }
+#score .who:first-child, #score .pts, #score .vs { flex: none; } /* 「あなた」と点は縮めない。長いときは相手の名前だけ「…」で省く */
+#score .pts { font-size: var(--fs); letter-spacing: 2px; color: var(--gold); }
+#score .vs { color: #8A8A90; font-size: var(--fs); }
+#msg {
+  word-break: auto-phrase; text-wrap: balance; position: absolute; top: 64px; left: 50%; transform: translateX(-50%); width: max-content;
+  max-width: min(680px,calc(100% - 24px)); text-align: center; font-size: var(--fs); background: rgba(27,27,31,.82); border-radius: var(--r);
+  padding: 7px 16px; box-shadow: 0 6px 20px rgba(0,0,0,.25);
+}
+#msg:empty { display: none; }
+#cmp {
+  position: absolute; transform: translate(-50%,-50%); width: max-content; max-width: calc(100% - 24px); text-align: center; color: #fff;
+  background: rgba(27,27,31,.82); border-radius: var(--r); padding: 7px 16px; box-shadow: 0 6px 20px rgba(0,0,0,.25);
+} /* めくった2枚のあいだに出す「」＞「」 */
+#cmp.hide { display: none; }
+#cmp .me { color: var(--gold); } /* 自分のカードの名前は金色（手札の上の矢印と同じ色） */
+.garw, #selHint .arw { color: var(--gold); }
+#msg .sm { display: block; font-size: var(--fs); color: #D7D7DC; }
+@media (max-width:700px) {
+  #score { max-width: calc(100% - 24px); gap: 8px; padding: 6px 10px; }
+  #msg { top: 60px; }
+}
+/* 手札の上のガイド：下向きの矢印と「出したいカードを選べ！」。カードを選ぶと、そのカードの上に「もう一度クリックで出す」 */
+.guide {
+  position: absolute; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 2px;
+  pointer-events: none; white-space: nowrap;
+}
+.guide .t {
+  font-size: var(--fs); color: #fff; background: rgba(27,27,31,.82); border-radius: var(--r); padding: 7px 18px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.3);
+}
+.guide .arw { width: 30px; height: 22px; animation: bob 1s ease-in-out infinite; }
+.guide.hide { display: none; }
+#guide { bottom: calc(var(--handTop,160px) + 42px); }
+.garw { position: absolute; width: 30px; height: 22px; margin-left: -15px; pointer-events: none; animation: bob 1s ease-in-out infinite; }
+.garw.hide { display: none; }
+.pileN {
+  position: absolute; transform: translate(-50%,-100%); font-size: var(--fs); line-height: 1; color: #fff; background: rgba(27,27,31,.86);
+  border-radius: var(--r); padding: 5px 11px; box-shadow: 0 4px 14px rgba(0,0,0,.25); pointer-events: none;
+}
+.pileN.hide { display: none; }
+#selHint { pointer-events: auto; cursor: pointer; }
+#selHint .t { font-size: var(--fs); }
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+#big {
+  position: absolute; left: 0; right: 0; top: 34%; text-align: center; font-weight: 900; font-size: var(--fs-h); color: #fff; opacity: 0;
+  transform: scale(.6); text-shadow: 0 6px 30px rgba(0,0,0,.6);
+}
+#big.on { animation: pop 1.6s ease-out forwards; }
+#big.sync {
+  color: var(--gold); line-height: 1.2; margin-top: -.6em;
+  text-shadow: 2.50px 0.00px 0 var(--gold-ink),2.31px 0.96px 0 var(--gold-ink),1.77px 1.77px 0 var(--gold-ink),0.96px 2.31px 0 var(--gold-ink),0.00px 2.50px 0 var(--gold-ink),-0.96px 2.31px 0 var(--gold-ink),-1.77px 1.77px 0 var(--gold-ink),-2.31px 0.96px 0 var(--gold-ink),-2.50px 0.00px 0 var(--gold-ink),-2.31px -0.96px 0 var(--gold-ink),-1.77px -1.77px 0 var(--gold-ink),-0.96px -2.31px 0 var(--gold-ink),-0.00px -2.50px 0 var(--gold-ink),0.96px -2.31px 0 var(--gold-ink),1.77px -1.77px 0 var(--gold-ink),2.31px -0.96px 0 var(--gold-ink),0 6px 24px rgba(0,0,0,.45);
+} /* 縁取りは字のうしろに置く。text-stroke だと、字の線が重なるところに内側の線が出る（v3.56） */
+@keyframes pop {
+  0% { opacity: 0; transform: scale(.5); }
+  18% { opacity: 1; transform: scale(1.08); }
+  30% { transform: scale(1); }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.02); }
+}
+#endBox {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); pointer-events: auto; background: var(--paper); color: var(--ink);
+  border-radius: var(--r); padding: 22px 26px; text-align: center; box-shadow: 0 24px 70px rgba(0,0,0,.55); width: min(420px,calc(100% - 32px));
+}
+#endTitle { font-size: var(--fs-h); font-weight: 900; line-height: 1.1; }
+#endSub { margin: 8px 0 16px; color: var(--mut); font-size: var(--fs); }
+#endSub p { margin: 4px 0; padding: 4px 10px; }
+#endBox.wide { width: min(640px,calc(100% - 24px)); }
+#endActs, .acts3 { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; } /* 主なボタンはまん中のまま、右隣にほかのボタン */
+.acts3>span:last-child { justify-self: start; }
+.acts3 .btn { white-space: normal; word-break: keep-all; line-height: 1.25; }
+#pauseBtn {
+  position: absolute; left: 12px; top: 12px; width: 44px; height: 44px; min-height: 0; padding: 0; display: grid; place-items: center;
+  pointer-events: auto; background: rgba(27,27,31,.82); color: #fff; border-radius: var(--r); box-shadow: 0 6px 20px rgba(0,0,0,.25);
+} /* 正方形の一時停止ボタン */
+#pauseBtn svg { width: 20px; height: 20px; fill: currentColor; }
+#pauseOv {
+  position: absolute; inset: 0; z-index: 3; pointer-events: auto; background: rgba(11,13,18,.45); display: grid; place-items: center; padding: 12px;
+}
+#pauseOv.hide { display: none; }
+#pauseBox {
+  background: var(--paper); color: var(--ink); border-radius: var(--r); padding: 22px 26px; text-align: center;
+  box-shadow: 0 24px 70px rgba(0,0,0,.55); width: min(420px,calc(100% - 24px));
+}
+#hud #pauseQuit { padding: 0 12px; }
+@media (max-width:760px) {
+  #pauseBox { padding: 22px 16px; }
+} /* 「対戦をやめる」が窓の右にはみ出さないように（v3.21） */
+#pauseTitle { font-size: var(--fs-h); font-weight: 900; line-height: 1.1; }
+#pauseText { margin: 10px 0 16px; color: var(--mut); }
+body.paused #hud * { animation-play-state: paused !important; }
+@media (max-width:700px) {
+  #score { left: 64px; right: 12px; transform: none; max-width: none; justify-content: center; gap: 8px; padding: 8px 12px; }
+} /* 小さい画面では、左上の一時停止ボタンの右から画面の右はしまで使う */
+#endExtra { justify-self: start; }
+#endExtra .btn { white-space: normal; word-break: keep-all; line-height: 1.25; padding: 6px 12px; text-align: center; } /* 折り返すなら「すべてのカード／を編成」で */
+.moneyLine { display: flex; justify-content: center; align-items: baseline; gap: 14px; }
+.moneyLine b { min-width: 5.5em; }
+.moneyLine b[data-delta] { text-align: right; }
+.moneyLine b[data-total] { text-align: left; color: var(--ink); }
+.endHint { display: flex; align-items: center; justify-content: center; gap: 6px; color: var(--ink); }
+.endHint svg { width: 22px; height: 16px; color: var(--gold); animation: bob 1s ease-in-out infinite; }
+.endCards figure { position: relative; cursor: pointer; border-radius: var(--rc); outline: 3px solid transparent; outline-offset: 2px; }
+.endCards figure.sel { outline-color: var(--gold-ink); }
+.endCards figure:focus-visible { outline-color: var(--ink); }
+.endCards figcaption {
+  display: none; position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%); background: var(--gold-ink); color: #fff;
+  border-radius: var(--r2); padding: 2px 8px; white-space: nowrap;
+}
+.endCards figure.sel figcaption { display: block; }
+#endSub .hit { background: var(--hitw); border-radius: var(--r); padding: 4px 10px; color: var(--ink); } /* 自分の持っているカードに影響があった行 */
+.endDeck { margin-top: 12px; text-align: left; }
+.endDeck .h { font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+.endDeck .list { max-height: 28vh; overflow: auto; }
+.endDeck .row { cursor: default; }
+#endSub .me { color: var(--gold-ink); } /* 白い窓の上の「自分のもの」の色（明るい地の上の金色。順位を決める窓と同じ） */
+#endBox.stepIn #endTitle, #endBox.stepIn #endSub>* { animation: stepIn .4s ease-out both; }
+#endBox.stepIn #endSub>*:nth-child(2) { animation-delay: .15s; }
+#endBox.stepIn #endSub>*:nth-child(3) { animation-delay: .3s; }
+#endBox.stepIn #endSub>*:nth-child(n+4) { animation-delay: .45s; }
+@keyframes stepIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.endCards { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 10px 0 2px; }
+.endCards figure { margin: 0; animation: stepIn .4s ease-out both; }
+.endCards canvas { display: block; }
+.endNews { list-style: none; margin: 10px 0 0; padding: 0; text-align: left; max-height: 30vh; overflow: auto; }
+.endNews li { margin: 4px 0; padding: 4px 10px; }
+.endNews b { display: inline-block; margin-right: 8px; color: var(--mut); }
+.endNews b.up { color: var(--up); }
+.endNews b.down { color: var(--down); }
+#msg.me { color: var(--gold); }

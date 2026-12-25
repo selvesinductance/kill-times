@@ -1,0 +1,130 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-23T15:45:00Z"
+ },
+ "title": "タイトル画面の案",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "案1 取引所のまん中（PC）"
+  },
+  "A1-phone.dc.html": {
+   "x": 1360,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "案1（スマホ）"
+  },
+  "A2-board.dc.html": {
+   "x": 1950,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "案2 取引所の電光ボード（PC）"
+  },
+  "A2-phone.dc.html": {
+   "x": 3310,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "案2（スマホ）"
+  },
+  "A3-wall.dc.html": {
+   "x": 0,
+   "y": 1010,
+   "w": 1280,
+   "h": 800,
+   "title": "案3 カードの壁（PC）"
+  },
+  "A3-phone.dc.html": {
+   "x": 1360,
+   "y": 1010,
+   "w": 390,
+   "h": 844,
+   "title": "案3（スマホ）"
+  },
+  "A4-foil.dc.html": {
+   "x": 1950,
+   "y": 1010,
+   "w": 1280,
+   "h": 800,
+   "title": "案4 パックの袋（PC）"
+  },
+  "A4-phone.dc.html": {
+   "x": 3310,
+   "y": 1010,
+   "w": 390,
+   "h": 844,
+   "title": "案4（スマホ）"
+  },
+  "A5-seat.dc.html": {
+   "x": 0,
+   "y": 2020,
+   "w": 1280,
+   "h": 800,
+   "title": "案5 対戦の席（PC）"
+  },
+  "A5-phone.dc.html": {
+   "x": 1360,
+   "y": 2020,
+   "w": 390,
+   "h": 844,
+   "title": "案5（スマホ）"
+  },
+  "A3a-wall.dc.html": {
+   "x": 0,
+   "y": -1010,
+   "w": 1280,
+   "h": 800,
+   "title": "案3-A 決定（PC・幅512px）"
+  },
+  "A3a-phone.dc.html": {
+   "x": 1360,
+   "y": -1010,
+   "w": 390,
+   "h": 844,
+   "title": "案3-A 決定（スマホ）"
+  },
+  "A3b-wall.dc.html": {
+   "x": 1950,
+   "y": -1010,
+   "w": 1280,
+   "h": 800,
+   "title": "案3-B 2段に積む（PC）"
+  },
+  "A3b-phone.dc.html": {
+   "x": 3310,
+   "y": -1010,
+   "w": 390,
+   "h": 844,
+   "title": "案3-B（スマホ）"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "A1-phone.dc.html",
+  "A2-board.dc.html",
+  "A2-phone.dc.html",
+  "A3-wall.dc.html",
+  "A3-phone.dc.html",
+  "A4-foil.dc.html",
+  "A4-phone.dc.html",
+  "A5-seat.dc.html",
+  "A5-phone.dc.html",
+  "A3a-wall.dc.html",
+  "A3a-phone.dc.html",
+  "A3b-wall.dc.html",
+  "A3b-phone.dc.html"
+ ],
+ "notes": {},
+ "designSystems": []
+}

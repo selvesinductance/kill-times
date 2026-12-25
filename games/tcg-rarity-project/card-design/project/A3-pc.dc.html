@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>案3 数字だけ（PC）</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#7A4A00}a:hover{color:#1B1B1F}
+</style>
+</helmet>
+<div style="position: relative; width: 1280px; height: 800px; overflow: hidden; background: #C9C3B8; font-family: 'Noto Sans JP', sans-serif; font-size: 14px; line-height: 1.5; color: #1B1B1F; font-variant-numeric: tabular-nums; word-break: auto-phrase">
+<img src="/_blob/57f869d02876e126455ca9383277551f" alt="" style="position: absolute; left: 0; top: 0; width: 1280px; height: 800px">
+<div style="position: absolute; left: 0; top: 0; width: 1280px; height: 800px; background: rgba(5,6,9,.6)"></div>
+<section aria-label="発売中止" style="position: absolute; left: 360px; top: 178px; width: 560px; box-sizing: border-box; padding: 24px; border-radius: 12px; background: #F4F3EF; box-shadow: 0 24px 70px rgba(0,0,0,.4); display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; gap: 24px; align-items: stretch">
+<div style="position: relative; width: 230px; height: 322px; flex: none">
+<img src="/_blob/ff559bfd5dd1150f934656ea7202927c" alt="発売中止のカード" style="display: block; width: 230px; height: 322px; border-radius: 5.6%/4%; box-shadow: 0 1px 3px rgba(0,0,0,.2)">
+<span style="position: absolute; left: 0; right: 0; bottom: 52px; margin: 0 auto; width: fit-content; padding: 2px 8px; border-radius: 8px; background: #7A4A00; color: #FFFFFF; font-size: 12px; font-weight: 700; white-space: nowrap">編成済み</span>
+</div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between">
+<div>
+<h2 style="margin: 0; font-size: 24px; font-weight: 900; line-height: 1.35">発売中止</h2>
+<p style="margin: 0; color: #66666E">限定系</p>
+</div>
+<div><div style="color: #66666E; white-space: nowrap">順位 <b style="color: #178A4E">▲1</b></div><div style="font-size: 40px; font-weight: 900; line-height: 1.2; white-space: nowrap">56位</div></div>
+<div><div style="color: #66666E; white-space: nowrap">カードの価値</div><div style="font-size: 24px; font-weight: 900; line-height: 1.35; white-space: nowrap">9,290</div></div>
+<div><div style="display: flex; justify-content: space-between; color: #66666E"><span>過熱度</span><span style="font-size: 12px; align-self: center">これより下がらない 43</span></div><div style="font-size: 24px; font-weight: 900; line-height: 1.35">43</div><div style="margin-top: 6px; height: 8px; border-radius: 4px; background: #DEDCD5; overflow: hidden"><div style="width: 43%; height: 8px; background: #D9622B"></div></div></div>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; align-items: center">
+<button type="button" style="font: 700 16px 'Noto Sans JP', sans-serif; cursor: pointer; border: 0; border-radius: 12px; height: 44px; grid-column: 2; padding: 0 24px; background: #FFC857; color: #1B1B1F">閉じる</button>
+<button type="button" style="font: 700 16px 'Noto Sans JP', sans-serif; cursor: pointer; border: 0; border-radius: 12px; height: 44px; grid-column: 3; justify-self: start; padding: 0 18px; background: #1B1B1F; color: #FFFFFF; word-break: keep-all; line-height: 1.25">デッキから外す</button>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

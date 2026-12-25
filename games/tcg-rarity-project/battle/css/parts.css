@@ -1,0 +1,34 @@
+.cv { display: block; border-radius: var(--rc); box-shadow: 0 1px 3px rgba(0,0,0,.18); background: #fff; }
+.cv.cva { background: transparent !important; box-shadow: none !important; filter: drop-shadow(0 2px 4px rgba(0,0,0,.28)); } /* 透ける演出のカード（クリアなど）は、うしろが見えるように */
+.pkc .fr:has(.cva) { box-shadow: none; }
+.muted { color: var(--mut); font-size: 14px; }
+.up { color: var(--up); }
+.down { color: var(--down); }
+.flat { color: #8A8A90; }
+.list { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.row {
+  display: grid; grid-template-columns: auto 12px 62px minmax(0,1fr) 92px 64px 54px; align-items: center; gap: 10px; padding: 7px 12px;
+  border-top: 1px solid var(--line2); cursor: pointer; font-size: 14px;
+}
+.row:first-child { border-top: 0; }
+.row:hover { background: var(--row); }
+.row.nochk { grid-template-columns: 12px 62px minmax(0,1fr) 92px 64px 54px; }
+.row .chip { width: 12px; height: 28px; border-radius: 3px; }
+.row .ab { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row .nm { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row .nm small { font-weight: 400; color: var(--mut); margin-left: 8px; font-size: 12px; }
+.row .rk { text-align: right; font-weight: 700; white-space: nowrap; }
+.row .rk i { font-style: normal; font-size: 12px; margin-left: 4px; }
+.row .vl { text-align: right; color: var(--mut); }
+.ht { height: 8px; border-radius: 4px; background: var(--track); overflow: hidden; }
+.ht b { display: block; height: 100%; background: linear-gradient(90deg,#FFD54F,#FF7043 60%,#D32F2F); }
+.row input { width: 22px; height: 22px; accent-color: var(--ink); margin: 0; }
+@media (max-width:640px) {
+  .row, .row.nochk { grid-template-columns: auto 10px minmax(0,1fr) 84px; gap: 8px; }
+  .row.nochk { grid-template-columns: 10px minmax(0,1fr) 84px; }
+  .row .ab, .row .vl, .row .ht { display: none; }
+}
+.tools { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+.tools input[type=search] { flex: 1; min-width: 180px; }
+.tools label { display: flex; align-items: center; gap: 6px; font-size: 14px; min-height: 44px; }
+.tools .btn { min-height: 40px; font-size: 14px; }

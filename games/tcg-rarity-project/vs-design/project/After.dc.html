@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>5 対戦のあと（PC）</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#7A4A00}a:hover{color:#1B1B1F}
+</style>
+</helmet>
+<div style="position: relative; width: 1280px; height: 800px; overflow: hidden; background: #1B1B1F; font-family: 'Noto Sans JP', sans-serif; font-size: 14px; line-height: 1.5; color: #1B1B1F; font-variant-numeric: tabular-nums; word-break: auto-phrase">
+<img src="/_blob/62f4770ab9696047bd04fba81ec61eb1" alt="" style="position: absolute; left: 0px; top: 0; width: 1280px; height: 800px; object-fit: cover">
+<div style="position: absolute; left: 0; top: 0; width: 1280px; height: 800px; background: rgba(5,6,9,.45)"></div>
+<section style="position: absolute; left: 380px; top: 316px; width: 520px; box-sizing: border-box; padding: 26px 28px; background: #F4F3EF; border-radius: 12px; box-shadow: 0 24px 70px rgba(0,0,0,.55); text-align: center">
+<div style="display: flex; flex-direction: column; gap: 4px; margin-bottom: 20px"><h2 style="margin: 0; font-size: 40px; font-weight: 900; line-height: 1.1">1Pの勝ち！</h2><p style="margin: 0; font-size: 16px; color: #66666E">3 対 2</p>
+</div><div style="display: flex; flex-direction: column; gap: 16px; margin-bottom: 22px"><div style="display: flex; flex-direction: column; gap: 6px; text-align: left"><div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><span style="font-size: 16px; font-weight: 700">標準順位</span><div role="radiogroup" aria-label="標準順位" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; width: 250px; box-sizing: border-box; padding: 4px; border-radius: 12px; background: #E4E2DB"><button type="button" role="radio" aria-checked="{{r.ax}}" onClick="{{r.keep}}" style="height: 44px; border: 0; padding: 0; border-radius: 8px; background: {{r.a}}; box-shadow: {{r.as}}; color: #1B1B1F; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap">そのまま</button><button type="button" role="radio" aria-checked="{{r.bx}}" onClick="{{r.mix}}" style="height: 44px; border: 0; padding: 0; border-radius: 8px; background: {{r.b}}; box-shadow: {{r.bs}}; color: #1B1B1F; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap">シャッフル</button></div></div><span style="font-size: 14px; color: #66666E">{{r.note}}</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px; text-align: left"><div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><span style="font-size: 16px; font-weight: 700">手札</span><div role="radiogroup" aria-label="手札" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; width: 250px; box-sizing: border-box; padding: 4px; border-radius: 12px; background: #E4E2DB"><button type="button" role="radio" aria-checked="{{h.ax}}" onClick="{{h.keep}}" style="height: 44px; border: 0; padding: 0; border-radius: 8px; background: {{h.a}}; box-shadow: {{h.as}}; color: #1B1B1F; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap">そのまま</button><button type="button" role="radio" aria-checked="{{h.bx}}" onClick="{{h.mix}}" style="height: 44px; border: 0; padding: 0; border-radius: 8px; background: {{h.b}}; box-shadow: {{h.bs}}; color: #1B1B1F; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap">シャッフル</button></div></div><span style="font-size: 14px; color: #66666E">{{h.note}}</span></div>
+</div><div style="display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center"><span></span><button type="button" style="box-sizing: border-box; padding: 0; border-radius: 12px; border: 0; background: #FFC857; color: #1B1B1F; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer; white-space: nowrap; width: 160px; height: 52px">次の対戦</button>
+<button type="button" style="box-sizing: border-box; padding: 0; border-radius: 12px; border: 1.5px solid #1B1B1F; background: transparent; color: #1B1B1F; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer; white-space: nowrap; width: 96px; height: 52px; justify-self: start">ホームへ</button>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+state = { r: false, h: true };
+renderVals() { const seg = (k, keep, mix) => { const on = this.state[k], S = '0 1px 4px rgba(0,0,0,.18)'; return { keep: () => this.setState({ [k]: false }), mix: () => this.setState({ [k]: true }), a: on ? 'transparent' : '#FFFFFF', b: on ? '#FFFFFF' : 'transparent', as: on ? 'none' : S, bs: on ? S : 'none', ax: String(!on), bx: String(on), note: on ? mix : keep }; };
+return { r: seg('r', '相場が動いた順位のまま続ける', '標準の並びに戻して、混ぜ直す'), h: seg('h', '同じ100枚で戦う', '100枚ずつ配り直す') }; }
+}
+</script>
+</body>
+</html>

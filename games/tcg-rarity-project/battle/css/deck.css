@@ -1,0 +1,61 @@
+/* デッキ */
+.dksum { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+#lobby .dksum .cnt { font-size: 24px; font-weight: 900; }
+.dksum .cnt.bad { color: var(--dnc); }
+.chipb {
+  height: 40px; padding: 0 12px !important; font-size: 14px; white-space: nowrap; background: var(--sg); color: var(--tx); display: inline-flex;
+  align-items: center; gap: 6px;
+}
+.chipb[aria-pressed=true] { background: #1B1B1F; color: #fff; }
+.chipb .del { margin-left: 2px; opacity: .6; font-weight: 400; }
+.chips { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.savb { height: 40px; padding: 0 12px !important; font-size: 14px; white-space: nowrap; color: var(--gk); box-shadow: inset 0 0 0 1.5px var(--gk); }
+.savb:disabled { opacity: .45; }
+.dk2 { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+.dkc { flex: 1 1 380px; min-width: 0; padding: 12px; display: flex; flex-direction: column; gap: 2px; max-height: 560px; overflow: auto; }
+.dkc.over { box-shadow: 0 0 0 3px var(--gk),0 8px 24px rgba(0,0,0,.14); }
+.drow {
+  display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 8px; border-bottom: 1px solid var(--ln); font-size: 14px; flex: none;
+  cursor: grab;
+}
+.drow .hbw { width: 56px; flex: none; }
+.drow .dsub { display: flex; align-items: center; gap: 4px; white-space: nowrap; min-width: 0; }
+.drow .dsub .hb { margin-left: 6px; }
+.drow .ab { width: 44px; flex: none; }
+.drow .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.drow .rk { width: 92px; flex: none; display: flex; gap: 6px; align-items: baseline; white-space: nowrap; }
+.drow .rk b:first-child { font-size: 16px; }
+.drow .vl { width: 52px; text-align: right; }
+.sw { width: 52px; height: 32px; border-radius: 16px !important; background: #C9C9CE; position: relative; flex: none; }
+.sw[aria-checked=true] { background: var(--gk); }
+.sw::after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 28px; height: 28px; border-radius: 14px; background: #fff;
+  box-shadow: 0 1px 4px rgba(0,0,0,.25); transition: left .15s;
+}
+.sw[aria-checked=true]::after { left: 22px; }
+.drow .sw::after { transition: none; }
+.zk { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+.zgrid { display: grid; grid-template-columns: repeat(auto-fill,minmax(64px,1fr)); gap: 10px 8px; }
+.zc {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; background: none; color: var(--tx);
+  font-weight: 400 !important;
+}
+button.zc { cursor: pointer; }
+/* ジョーカーのかけら（パズル）とジョーカー（スペード）の数（v3.52） */
+.jkl { flex-wrap: wrap; row-gap: 4px; }
+.jkl .sb { white-space: nowrap; }
+.jk { align-self: center; display: inline-flex; align-items: center; gap: 14px; margin-left: auto; white-space: nowrap; }
+.jk>span { display: inline-flex; align-items: center; gap: 5px; }
+.jk svg { flex: none; }
+.jk svg path, .jkw svg path, .jkt.sp svg path, #cvJ svg path { fill: currentColor; stroke: none; }
+#lobby .jk b { font-size: 16px; font-weight: 700; }
+.jk i { font-style: normal; font-size: 12px; color: var(--sb); }
+.zc .mini { width: 60px; height: 84px; }
+.zc .mini b { font-size: 14px; }
+.zc span { width: 100%; font-size: 14px; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width:760px) {
+  .dkc { padding: 4px 10px; max-height: none; }
+  .drow { height: 52px; cursor: default; }
+  .zgrid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .zc .mini { width: 62px; height: 87px; }
+}

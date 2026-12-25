@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>I 取引所を見渡す（PC）</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:"Noto Sans JP",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+button{font:inherit;cursor:pointer}
+a{color:#7A4A00}a:hover{color:#1B1B1F}
+</style>
+</helmet>
+<div style="min-height: 720px; color: #1B1B1F; display: flex; flex-wrap: wrap; background: linear-gradient(180deg, rgba(18,20,26,.28), rgba(18,20,26,.05) 55%, rgba(18,20,26,.18)), url('./bg-exchange-pc.jpg') center / cover no-repeat #C9C3B8">
+  <nav aria-label="ロビーの画面" style="flex: 1 1 200px; max-width: 220px; background: rgba(27,27,31,.80); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); color: #FFFFFF; padding: 20px 14px; display: flex; flex-direction: column; gap: 6px; box-sizing: border-box">
+    <b style="font-size: 16px; font-weight: 900; padding: 0 10px 14px">レアリティ取引所</b>
+    <sc-for list="{{nav}}" as="t" hint-placeholder-count="4">
+      <button style="height: 48px; border: 0; border-radius: 12px; padding: 0 12px; display: flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 700; background: {{t.bg}}; color: #FFFFFF; text-align: left">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg>{{t.label}}
+      </button>
+    </sc-for>
+    <div style="margin-top: auto; display: flex; flex-direction: column; gap: 10px; padding: 14px 10px 0; border-top: 1px solid rgba(255,255,255,.16)">
+      <div><div style="font-size: 14px; color: #C9C9CE">所持金</div><div style="font-size: 24px; font-weight: 700">10,900</div></div>
+      <div><div style="font-size: 14px; color: #C9C9CE">評価額</div><div style="font-size: 24px; font-weight: 700">72,926 <span style="font-size: 14px; color: #7FD6A4">▲2,140</span></div></div>
+      <div style="font-size: 14px; color: #C9C9CE">対戦 12回 ・ <a href="#" style="color: #C9C9CE">設定</a></div>
+    </div>
+  </nav>
+
+  <main style="flex: 999 1 640px; min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 20px">
+    <section aria-label="次の対戦" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding-bottom: 40px">
+      <div style="display: flex; align-items: center; gap: 28px; flex-wrap: wrap; justify-content: center">
+        <div style="display: flex; align-items: center; gap: 14px; background: rgba(255,255,255,.88); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 8px 24px rgba(0,0,0,.18); border-radius: 12px; padding: 14px 20px">
+          <div style="width: 64px; height: 64px; border-radius: 12px; background: #FFC857; display: grid; place-items: center; font-size: 40px; font-weight: 900">E</div>
+          <div>
+            <div style="font-size: 14px; color: #66666E">次の相手</div>
+            <div style="font-size: 24px; font-weight: 900; line-height: 1.2">ENTP山口</div>
+            <div style="font-size: 14px; color: #66666E">MBTI好き ・ 資産 231,700</div>
+          </div>
+        </div>
+        <div style="font-size: 24px; font-weight: 900; color: #FFFFFF; letter-spacing: 4px; text-shadow: 0 2px 8px rgba(0,0,0,.55)">VS</div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 8px">
+          <div style="display: flex; padding: 10px 12px 4px">
+            <sc-for list="{{deck}}" as="c" hint-placeholder-count="9">
+              <div style="width: 70px; height: 98px; margin: 0 -7px; transform: rotate({{c.rot}}deg) translateY({{c.lift}}px); background: #FFFFFF; color: #1B1B1F; border-radius: 5px; box-shadow: 0 8px 18px rgba(0,0,0,.35); display: flex; flex-direction: column; overflow: hidden">
+                <div style="height: 5px; background: {{c.color}}"></div>
+                <div style="flex: 1; display: grid; place-items: center; font-size: 18px; font-weight: 900; color: {{c.color}}; -webkit-text-stroke: 1px #8A8A90">{{c.ab}}</div>
+                <div style="background: #1B1B1F; color: #FFFFFF; font-size: 10px; font-weight: 700; padding: 2px 5px">{{c.rank}}位</div>
+              </div>
+            </sc-for>
+          </div>
+          <div style="font-size: 14px; color: #E4E4E8; background: rgba(27,27,31,.72); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-radius: 12px; padding: 6px 12px">あなたのデッキ <b style="color: #FFFFFF; font-size: 16px">9枚</b> ・ 価値の合計 <b style="color: #FFFFFF; font-size: 16px">61,853</b></div>
+        </div>
+      </div>
+      <button style="width: 320px; height: 64px; border: 0; border-radius: 12px; background: #FFC857; color: #1B1B1F; font-size: 24px; font-weight: 900; box-shadow: 0 10px 28px rgba(0,0,0,.30)">対戦する</button>
+    </section>
+
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+      <section style="background: rgba(255,255,255,.88); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 8px 24px rgba(0,0,0,.14); border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 4px">
+        <div style="font-size: 14px; color: #66666E">前の対戦</div>
+        <div style="font-size: 24px; font-weight: 900"><span style="color: #C73A3A">負け</span> 0 対 3</div>
+        <div style="font-size: 14px">所持金 <b style="color: #7A4A00">(+900)</b> <b style="font-size: 16px">10,900</b></div>
+        <div style="display: flex; gap: 6px; margin-top: 8px">
+          <sc-for list="{{got}}" as="g" hint-placeholder-count="3">
+            <div style="width: 48px; height: 67px; background: #FFFFFF; border: 1px solid #DEDCD5; border-radius: 4px; display: flex; flex-direction: column; overflow: hidden">
+              <div style="height: 4px; background: {{g.color}}"></div>
+              <div style="flex: 1; display: grid; place-items: center; font-size: 12px; font-weight: 900; color: {{g.color}}; -webkit-text-stroke: .6px #8A8A90">{{g.ab}}</div>
+            </div>
+          </sc-for>
+          <span style="align-self: flex-end; font-size: 14px; color: #66666E; margin-left: 4px">もらったカード</span>
+        </div>
+      </section>
+      <section style="background: rgba(255,255,255,.88); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 8px 24px rgba(0,0,0,.14); border-radius: 12px; padding: 18px 20px">
+        <b style="font-size: 16px">速報</b>
+        <div style="display: flex; flex-direction: column; gap: 6px; margin-top: 8px">
+          <sc-for list="{{news}}" as="n" hint-placeholder-count="3">
+            <div style="font-size: 14px; border-radius: 12px; padding: 8px 10px; background: {{n.bg}}"><b style="color: {{n.color}}; margin-right: 6px">{{n.kind}}</b>{{n.text}}</div>
+          </sc-for>
+        </div>
+      </section>
+      <section style="background: rgba(255,255,255,.88); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 8px 24px rgba(0,0,0,.14); border-radius: 12px; padding: 18px 20px">
+        <div style="display: flex; align-items: baseline"><b style="font-size: 16px">デッキの値動き</b><a href="#" style="margin-left: auto; font-size: 14px">デッキへ</a></div>
+        <sc-for list="{{movers}}" as="m" hint-placeholder-count="3">
+          <div style="display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid #E4E2DC; font-size: 14px">
+            <span style="width: 6px; height: 22px; border-radius: 3px; background: {{m.color}}"></span><b style="width: 44px">{{m.ab}}</b><span style="flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{m.name}}</span><b>{{m.rank}}位</b><b style="width: 48px; text-align: right; color: {{m.dColor}}">{{m.d}}</b>
+          </div>
+        </sc-for>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const dz = d => ({ d: d > 0 ? '▲' + d : '▼' + (-d), dColor: d > 0 ? '#178A4E' : '#C73A3A' });
+    const raw = [['TCG', '#FF69B4', 74], ['Yi', '#34495E', 82], ['SSRK', '#F4C430', 95], ['ST7', '#F4C430', 243], ['EC', '#C0392B', 271], ['OCU', '#8A3B9A', 323], ['TRP', '#A9B7C0', 512], ['KHS', '#7E57C2', 664], ['1E-3', '#34495E', 711]];
+    const n = raw.length;
+    return {
+      nav: [
+        { label: 'ホーム', bg: 'rgba(255,255,255,.14)', icon: 'M4 11l8-7 8 7v9H4v-9z' },
+        { label: 'デッキ', bg: 'transparent', icon: 'M4 6h16M4 12h16M4 18h10' },
+        { label: '相場', bg: 'transparent', icon: 'M4 18l5-6 4 3 7-9' },
+        { label: '市場', bg: 'transparent', icon: 'M5 8h14l-1 12H6L5 8zM9 8V6a3 3 0 0 1 6 0v2' }
+      ],
+      deck: raw.map(([ab, color, rank], i) => { const off = i - (n - 1) / 2; return { ab, color, rank, rot: (off * 4).toFixed(1), lift: Math.round(off * off * 1.6) }; }),
+      got: [{ ab: 'OCU', color: '#8A3B9A' }, { ab: 'TCG', color: '#FF69B4' }, { ab: 'Yi', color: '#34495E' }],
+      news: [
+        { kind: '速報', color: '#178A4E', text: '急騰：「ハラショー」「毛」', bg: '#FBE3E0' },
+        { kind: '速報', color: '#C73A3A', text: '「ピンクダイヤモンド」がバブル崩壊', bg: 'rgba(244,243,239,.9)' }
+      ],
+      movers: [
+        { ab: 'KHS', name: 'ハラショー', color: '#7E57C2', rank: 664, ...dz(140) },
+        { ab: 'TCG', name: 'TCG、でもレアリティが多すぎる', color: '#FF69B4', rank: 74, ...dz(33) },
+        { ab: '1E-3', name: '毛', color: '#34495E', rank: 711, ...dz(-17) }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

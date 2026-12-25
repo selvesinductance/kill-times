@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>演出の候補 3：見えない・隠されている</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:"Noto Sans JP",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+button{font:inherit;cursor:pointer}
+a{color:#7A4A00}a:hover{color:#1B1B1F}
+</style>
+</helmet>
+<div style="min-height: 2100px; box-sizing: border-box; padding: 48px; background: #D9D4CA; color: #1B1B1F; display: flex; flex-direction: column; gap: 32px">
+  <div><b style="font-size: 24px; font-weight: 900">演出の候補 3：見えない・隠されている</b>
+    <p style="margin: 6px 0 0; font-size: 16px">見えない・隠されている状態を、そのままカードの見た目にしたもの。絵は試作のカードの描き方そのままに、ちがうところだけ描きかえた</p></div>
+  <div style="display: grid; grid-template-columns: repeat(4, 250px); gap: 48px 56px">
+    <div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx3-netabare.png" alt="ネタバレ" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">ネタバレ</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">まん中（大きな略号と名前）がぼかされて、「ネタバレを含みます」</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx3-kagi.png" alt="鍵垢" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">鍵垢</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">大きな略号のかわりに鍵。名前の右に小さな鍵、下に「このカードは非公開です」</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx3-sakujo.png" alt="削除済み" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">削除済み</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">面が黒い画面になり、白い文字で「本日はTCG、でもレアリティが多すぎるに御アクセスいただき、ありがとうございます。大変申し訳ございませんが、このカードは削除されました。」。上の色の帯と下の相場の帯は残す</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx3-shadow.png" alt="シャドウバン" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">シャドウバン</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">カード全体が影に沈んで、ほとんど見えない</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx3-header.png" alt="ヘッダー" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">ヘッダー</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">いつもの見た目のまま、大きな略号と名前が上に寄っている</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx3-body.png" alt="ボディー" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">ボディー</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">まん中（ボディー）だけ。上の色の帯、左上の略号、下の相場の帯がない</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx3-footer.png" alt="フッター" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">フッター</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">いつもの見た目のまま、大きな略号と名前が下に寄っている</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx3-shitagaki.png" alt="下書き" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">下書き</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">鉛筆で描いたような薄い灰色で、点線のふち。右上に赤い「下書き」</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx3-enjo.png" alt="炎上" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">炎上</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">下から炎が上がっている</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx3-daienjo.png" alt="大炎上" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">大炎上</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">カード全体が炎に包まれている</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx3-chinka.png" alt="鎮火" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">鎮火</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">火は消えたが、右下が焼け落ちて、ふちが焦げ、煙が残っている</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx3-kuro.png" alt="黒歴史" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">黒歴史</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">大きな略号と名前が、黒いペンでぐしゃぐしゃに塗りつぶされている</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx3-toketsu.png" alt="凍結" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">凍結</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">カードが氷づけ。上の帯からつらら、ふちに霜</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx3-ninsho.png" alt="認証済み" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">認証済み</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">名前の右に、認証済みのバッジ</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx3-kidoku.png" alt="既読" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">既読</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">大きな略号が送ったメッセージのふきだしになり、左に「既読」と時刻</p></div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

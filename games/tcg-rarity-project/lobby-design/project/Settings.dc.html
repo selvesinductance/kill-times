@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>設定（PC）</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:"Noto Sans JP",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+button{font:inherit;cursor:pointer}
+a{color:#7A4A00}
+svg text{font-family:"Noto Sans JP",system-ui,sans-serif}
+</style>
+</helmet>
+<div style="min-height: 720px; color: #1B1B1F; display: flex; flex-wrap: wrap; background: #C9C3B8 url('./bg-exchange-pc.jpg') center / cover no-repeat">
+  <nav aria-label="ロビーの画面" style="flex: 1 1 200px; max-width: 220px; background: rgba(27,27,31,.80); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); color: #FFFFFF; padding: 20px 14px; display: flex; flex-direction: column; gap: 6px; box-sizing: border-box">
+    <b style="font-size: 16px; font-weight: 900; padding: 0 10px 14px">レアリティ取引所</b>
+    <sc-for list="{{side}}" as="t" hint-placeholder-count="6">
+      <button aria-current="{{t.cur}}" style="height: 48px; border: 0; border-radius: 12px; padding: 0 12px; display: flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 700; background: {{t.bg}}; color: #FFFFFF; text-align: left">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg>{{t.label}}
+      </button>
+    </sc-for>
+    <div style="margin-top: auto; display: flex; flex-direction: column; gap: 10px; padding: 14px 10px 0; border-top: 1px solid rgba(255,255,255,.16)">
+      <div><div style="font-size: 14px; color: #C9C9CE">所持金</div><div style="font-size: 24px; font-weight: 700">10,900</div></div>
+      <div><div style="font-size: 14px; color: #C9C9CE">評価額</div><div style="font-size: 24px; font-weight: 700">251,372 <span style="font-size: 14px; color: #7FD6A4">▲3,210</span></div></div>
+      <div><div style="font-size: 14px; color: #C9C9CE">理想との一致度</div><div style="font-size: 24px; font-weight: 700">34% <span style="font-size: 14px; color: #7FD6A4">▲2</span></div></div>
+      <div style="font-size: 14px; color: #C9C9CE">対戦 12回</div>
+    </div>
+  </nav>
+  <main style="flex: 999 1 640px; min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 16px; max-width: 760px">
+    <b style="font-size: 24px; font-weight: 900; color: #FFFFFF; text-shadow: 0 2px 8px rgba(0,0,0,.45)">設定</b>
+    
+    <section aria-label="見た目" style="background: rgba(255,255,255,.88); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 8px 24px rgba(0,0,0,.14); border-radius: 12px; padding: 20px 24px; display: flex; flex-direction: column; gap: 10px">
+      <b style="font-size: 16px">見た目</b>
+      <div role="radiogroup" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; background: #EEECE7; border-radius: 12px; padding: 4px"><button role="radio" aria-checked="true" style="height: 44px; border: 0; border-radius: 9px; font-size: 16px; font-weight: 700; background: #FFFFFF; color: #1B1B1F; box-shadow: 0 1px 4px rgba(0,0,0,.18)">ライト</button><button role="radio" aria-checked="false" style="height: 44px; border: 0; border-radius: 9px; font-size: 16px; font-weight: 700; background: transparent; color: #66666E; box-shadow: none">ダーク</button></div>
+    </section>
+    <section aria-label="急変の頻度" style="background: rgba(255,255,255,.88); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 8px 24px rgba(0,0,0,.14); border-radius: 12px; padding: 20px 24px; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap"><b style="font-size: 16px">急変の頻度</b><span style="font-size: 14px; color: #66666E">変えると次の対戦から</span></div>
+      <div role="radiogroup" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; background: #EEECE7; border-radius: 12px; padding: 4px"><button role="radio" aria-checked="false" style="height: 44px; border: 0; border-radius: 9px; font-size: 16px; font-weight: 700; background: transparent; color: #66666E; box-shadow: none">なし</button><button role="radio" aria-checked="false" style="height: 44px; border: 0; border-radius: 9px; font-size: 16px; font-weight: 700; background: transparent; color: #66666E; box-shadow: none">少なめ</button><button role="radio" aria-checked="true" style="height: 44px; border: 0; border-radius: 9px; font-size: 16px; font-weight: 700; background: #FFFFFF; color: #1B1B1F; box-shadow: 0 1px 4px rgba(0,0,0,.18)">ふつう</button><button role="radio" aria-checked="false" style="height: 44px; border: 0; border-radius: 9px; font-size: 16px; font-weight: 700; background: transparent; color: #66666E; box-shadow: none">多め</button><button role="radio" aria-checked="false" style="height: 44px; border: 0; border-radius: 9px; font-size: 16px; font-weight: 700; background: transparent; color: #66666E; box-shadow: none">カオス</button></div>
+      <div style="font-size: 14px; color: #1B1B1F"><b>ふつう</b>：対戦3回に1回くらい、相場に急変が起きる（バブル崩壊・急騰・系統の暴落と高騰）。</div>
+    </section>
+    <section aria-label="リセット" style="background: rgba(255,255,255,.88); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 8px 24px rgba(0,0,0,.14); border-radius: 12px; padding: 20px 24px; display: flex; flex-direction: column; gap: 10px">
+      <b style="font-size: 16px">リセット</b>
+      <div style="font-size: 14px; color: #1B1B1F">ドラフトからやり直す。</div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px"><span style="font-size: 14px; color: #66666E; width: 56px">消える</span><span style="border-radius: 12px; padding: 3px 10px; background: #FBE3E0; color: #1B1B1F; font-size: 14px; white-space: nowrap">持っているカードとデッキ</span><span style="border-radius: 12px; padding: 3px 10px; background: #FBE3E0; color: #1B1B1F; font-size: 14px; white-space: nowrap">相場（順位は最初から）</span><span style="border-radius: 12px; padding: 3px 10px; background: #FBE3E0; color: #1B1B1F; font-size: 14px; white-space: nowrap">ログ</span></div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px"><span style="font-size: 14px; color: #66666E; width: 56px">残る</span><span style="border-radius: 12px; padding: 3px 10px; background: #F4F3EF; color: #1B1B1F; font-size: 14px; white-space: nowrap">お金</span><span style="border-radius: 12px; padding: 3px 10px; background: #F4F3EF; color: #1B1B1F; font-size: 14px; white-space: nowrap">図鑑</span><span style="border-radius: 12px; padding: 3px 10px; background: #F4F3EF; color: #1B1B1F; font-size: 14px; white-space: nowrap">実績</span><span style="border-radius: 12px; padding: 3px 10px; background: #F4F3EF; color: #1B1B1F; font-size: 14px; white-space: nowrap">理想の並び</span><span style="border-radius: 12px; padding: 3px 10px; background: #F4F3EF; color: #1B1B1F; font-size: 14px; white-space: nowrap">この設定</span></div>
+      <button style="align-self: flex-start; margin-top: 4px; height: 48px; padding: 0 24px; border-radius: 12px; border: 2px solid #C73A3A; background: rgba(255,255,255,.6); color: #C73A3A; font-size: 16px; font-weight: 700">リセットする</button>
+      <div style="font-size: 14px; color: #66666E">押すと、本当にやり直すか確かめる窓が出る。</div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {"side": [{"label": "ホーム", "icon": "M4 11l8-7 8 7v9H4v-9z", "bg": "transparent", "cur": "false"}, {"label": "ログ", "icon": "M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z", "bg": "transparent", "cur": "false"}, {"label": "相場", "icon": "M4 18l5-6 4 3 7-9", "bg": "transparent", "cur": "false"}, {"label": "デッキ", "icon": "M8 3h11v15H8zM5 7v14h11", "bg": "transparent", "cur": "false"}, {"label": "市場", "icon": "M5 8h14l-1 12H6L5 8zM9 8V6a3 3 0 0 1 6 0v2", "bg": "transparent", "cur": "false"}, {"label": "設定", "icon": "M10.08 4.85L10.49 1.91L13.51 1.91L13.92 4.85L15.70 5.59L18.07 3.80L20.20 5.93L18.41 8.30L19.15 10.08L22.09 10.49L22.09 13.51L19.15 13.92L18.41 15.70L20.20 18.07L18.07 20.20L15.70 18.41L13.92 19.15L13.51 22.09L10.49 22.09L10.08 19.15L8.30 18.41L5.93 20.20L3.80 18.07L5.59 15.70L4.85 13.92L1.91 13.51L1.91 10.49L4.85 10.08L5.59 8.30L3.80 5.93L5.93 3.80L8.30 5.59ZM15.2 12a3.2 3.2 0 1 1-6.4 0 3.2 3.2 0 0 1 6.4 0z", "bg": "rgba(255,255,255,.16)", "cur": "page"}]};
+  }
+}
+</script>
+</body>
+</html>

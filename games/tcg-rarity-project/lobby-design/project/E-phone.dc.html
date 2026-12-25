@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>E 舞台＋情報のタイル（スマホ）</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #24272D; color: #FFFFFF; font-family: 'Noto Sans JP', system-ui, sans-serif; font-variant-numeric: tabular-nums; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 12px 16px 20px; overflow: hidden">
+  <header style="align-self: stretch; display: flex; align-items: center; gap: 8px">
+    <span style="background: #34373E; border-radius: 12px; padding: 10px 12px; font-size: 14px; color: #C9C9CE">所持金 <b style="color: #FFFFFF; font-size: 16px">10,900</b></span>
+    <span style="background: #34373E; border-radius: 12px; padding: 10px 12px; font-size: 14px; color: #C9C9CE">評価額 <b style="color: #FFFFFF; font-size: 16px">72,926</b></span>
+    <button aria-label="設定" style="margin-left: auto; width: 44px; height: 44px; border: 0; border-radius: 12px; background: #34373E; color: #FFFFFF; display: grid; place-items: center">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.08 4.85L10.49 1.91L13.51 1.91L13.92 4.85L15.70 5.59L18.07 3.80L20.20 5.93L18.41 8.30L19.15 10.08L22.09 10.49L22.09 13.51L19.15 13.92L18.41 15.70L20.20 18.07L18.07 20.20L15.70 18.41L13.92 19.15L13.51 22.09L10.49 22.09L10.08 19.15L8.30 18.41L5.93 20.20L3.80 18.07L5.59 15.70L4.85 13.92L1.91 13.51L1.91 10.49L4.85 10.08L5.59 8.30L3.80 5.93L5.93 3.80L8.30 5.59ZM15.2 12a3.2 3.2 0 1 1-6.4 0 3.2 3.2 0 0 1 6.4 0z"></path></svg>
+    </button>
+  </header>
+
+  <div style="align-self: stretch; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+    <button style="border: 0; border-radius: 12px; background: #2E3138; color: #FFFFFF; padding: 10px 12px; text-align: left">
+      <div style="font-size: 14px; color: #C9C9CE">前の対戦</div>
+      <div style="font-size: 16px; font-weight: 900"><span style="color: #FF8A80">負け</span> 0 対 3 <span style="font-size: 14px; color: #FFC857">(+900)</span></div>
+    </button>
+    <button style="border: 0; border-radius: 12px; background: #4A3033; color: #FFFFFF; padding: 10px 12px; text-align: left">
+      <div style="font-size: 14px; color: #C9C9CE">速報 3件</div>
+      <div style="font-size: 16px; font-weight: 900">あなたのカード <span style="color: #7FD6A4">急騰</span></div>
+    </button>
+  </div>
+
+  <section aria-label="次の相手" style="align-self: stretch; display: flex; align-items: center; gap: 14px; background: #F4F3EF; color: #1B1B1F; border-radius: 12px; padding: 14px 16px">
+    <div style="width: 56px; height: 56px; border-radius: 12px; background: #FFC857; display: grid; place-items: center; font-size: 32px; font-weight: 900; flex: none">E</div>
+    <div style="min-width: 0">
+      <div style="font-size: 14px; color: #66666E">次の相手</div>
+      <div style="font-size: 24px; font-weight: 900; line-height: 1.2">ENTP山口</div>
+      <div style="font-size: 14px; color: #66666E">MBTI好き ・ 資産 231,700</div>
+    </div>
+  </section>
+
+  <div style="font-size: 24px; font-weight: 900; color: #9A9DA5; letter-spacing: 4px">VS</div>
+
+  <section aria-label="あなたのデッキ" style="position: relative; width: 358px; height: 260px">
+    <sc-for list="{{deck}}" as="c" hint-placeholder-count="9">
+      <div style="position: absolute; left: 137px; top: 30px; width: 84px; height: 117px; transform-origin: 50% 240%; transform: rotate({{c.rot}}deg); background: #FFFFFF; color: #1B1B1F; border-radius: 5px; box-shadow: 0 6px 14px rgba(0,0,0,.35); display: flex; flex-direction: column; overflow: hidden">
+        <div style="height: 5px; background: {{c.color}}"></div>
+        <div style="font-size: 10px; font-weight: 700; padding: 2px 5px 0">{{c.ab}}</div>
+        <div style="flex: 1; display: grid; place-items: center; font-size: 20px; font-weight: 900; color: {{c.color}}; -webkit-text-stroke: 1px #8A8A90">{{c.ab}}</div>
+        <div style="background: #1B1B1F; color: #FFFFFF; font-size: 10px; font-weight: 700; padding: 3px 5px">{{c.rank}}位</div>
+      </div>
+    </sc-for>
+    <div style="position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font-size: 14px; color: #C9C9CE">あなたのデッキ <b style="color: #FFFFFF; font-size: 16px">9枚</b> ・ 価値の合計 <b style="color: #FFFFFF; font-size: 16px">61,853</b></div>
+  </section>
+
+  <button style="align-self: stretch; height: 64px; border: 0; border-radius: 12px; background: #FFC857; color: #1B1B1F; font-size: 24px; font-weight: 900">対戦する</button>
+
+  <nav aria-label="ロビーのほかの画面" style="align-self: stretch; margin-top: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+    <sc-for list="{{tiles}}" as="t" hint-placeholder-count="3">
+      <button style="height: 72px; border: 0; border-radius: 12px; background: #34373E; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 14px; font-weight: 700">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg>
+        {{t.label}}
+      </button>
+    </sc-for>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const raw = [['TCG', '#FF69B4', 74], ['Yi', '#34495E', 82], ['SSRK', '#F4C430', 95], ['ST7', '#F4C430', 243], ['EC', '#C0392B', 271], ['OCU', '#8A3B9A', 323], ['TRP', '#A9B7C0', 512], ['KHS', '#7E57C2', 664], ['1E-3', '#34495E', 711]];
+    const n = raw.length;
+    return {
+      deck: raw.map(([ab, color, rank], i) => ({ ab, color, rank, rot: ((i - (n - 1) / 2) * 6.3).toFixed(1) })),
+      tiles: [
+        { label: 'デッキ', icon: 'M4 6h16M4 12h16M4 18h10' },
+        { label: '相場', icon: 'M4 18l5-6 4 3 7-9' },
+        { label: '市場', icon: 'M5 8h14l-1 12H6L5 8zM9 8V6a3 3 0 0 1 6 0v2' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

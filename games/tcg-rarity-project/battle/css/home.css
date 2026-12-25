@@ -1,0 +1,154 @@
+/* ホーム */
+.hm { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; align-content: start; }
+.hm .wide { grid-column: span 2; }
+.tile { padding: 20px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.hero {
+  background: rgba(27,27,31,.80); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 8px 24px rgba(0,0,0,.14);
+  color: #fff; border-radius: var(--r); padding: 24px; display: flex; flex-direction: column; align-items: center; gap: 14px; min-width: 0;
+}
+.hero .opp { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.hero .oi {
+  width: 72px; height: 72px; border-radius: var(--r); background: #FFC857; color: #1B1B1F; display: grid; place-items: center; font-size: 40px;
+  font-weight: 900; flex: none;
+}
+.hero .onm { font-size: 24px; font-weight: 900; line-height: 1.25; }
+.hero .sbw { font-size: 14px; color: #C9C9CE; }
+.fan { position: relative; display: flex; justify-content: center; padding: 64px 12px 4px; }
+.fan .bundle { position: absolute; left: 50%; top: 0; width: calc(var(--w) + 18px); height: calc(var(--h) + 24px); margin-left: calc(var(--w) / -2); }
+.fan .bundle i {
+  position: absolute; width: var(--w); height: var(--h); border-radius: var(--rc); background: #1B1B1F var(--back) center/100% 100% no-repeat;
+  box-shadow: 0 0 0 .5px rgba(255,255,255,.35);
+}
+.fan .more {
+  position: absolute; left: calc(50% + var(--w) / 2 + 24px); top: 18px; z-index: 2; white-space: nowrap; background: #F4F3EF; color: #1B1B1F;
+  border-radius: var(--r); padding: 2px 10px; font-size: 14px; font-weight: 700; box-shadow: 0 2px 8px rgba(0,0,0,.3);
+}
+.fan .fc { position: relative; margin: 0 calc(var(--w) * -.11); transform: rotate(var(--r)) translateY(var(--l)); }
+.fan .fc .cv { box-shadow: 0 6px 14px rgba(0,0,0,.4); }
+.hero .dinfo { font-size: 14px; color: #C9C9CE; text-align: center; }
+.hero .dinfo b { color: #fff; font-size: 16px; }
+.hero .warn { font-size: 14px; color: #FF8A80; font-weight: 700; margin: -6px 0; }
+.hero .warn:empty { display: none; }
+.hero .go {
+  width: 320px; max-width: 100%; height: 64px !important; font-size: 24px !important; font-weight: 900 !important;
+  border-radius: var(--r) !important;
+}
+.grip { align-self: center; width: 120px; height: 20px; margin: -10px 0; display: grid; place-items: center; cursor: grab; touch-action: none; }
+.grip span { width: 44px; height: 5px; border-radius: 3px; background: rgba(255,255,255,.45); }
+@media (max-width:760px) {
+  .hm { grid-template-columns: minmax(0,1fr); gap: 10px; }
+  .hm .wide { grid-column: auto; }
+  .tile { padding: 14px 16px; }
+  .hero { padding: 16px; gap: 12px; align-items: stretch; }
+  .hero .opp { flex-direction: row; text-align: left; gap: 12px; }
+  .hero .oi { width: 48px; height: 48px; font-size: 24px; }
+  .hero .onm { font-size: 16px; font-weight: 700; }
+  .fan { padding: 58px 0 16px; }
+  .hero .go { width: 100%; height: 60px !important; }
+  .hero.folded .fan { display: none; }
+  .fan .fc { margin: 0 calc(var(--w) * -.2); }
+  .pcOnly { display: none !important; }
+}
+@media (min-width:761px) {
+  .phOnly { display: none !important; }
+}
+.mvr { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--ln); font-size: 14px; }
+.mvr .ab { width: 44px; }
+.mvr .nm { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mvr .d { width: 48px; text-align: right; }
+.achn {
+  display: flex; gap: 10px; align-items: center; border-radius: var(--r); padding: 8px 10px; background: var(--rw); font-size: 14px;
+  font-weight: 700; min-width: 0;
+}
+.achn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nw.revn b { color: #C2255C; } /* 価値観の逆転中の印（v2.76） */
+.revb {
+  display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; padding: 10px 16px !important; margin: 0 0 8px; border-radius: var(--r);
+  box-shadow: none !important; background: #FFE3E8 !important; color: #5C1A2E; font-size: 14px;
+}
+.revb b { color: #C2255C; font-size: 16px; }
+.revb.hl { background: var(--rw) !important; color: var(--tx); }
+.revb.hl b { color: var(--tx); }
+#lobby.dark .revb { background: #3A1F28 !important; color: #FFD6DF; }
+#lobby.dark .revb b { color: #FF9EA8; }
+#lobby.dark .revb.hl { background: var(--rw) !important; color: var(--tx); }
+#lobby.dark .revb.hl b { color: var(--tx); }
+.shop5 { display: flex; gap: 6px; justify-content: space-between; }
+.shop5 div { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+/* ホームの考え直し（v2.63）。PC：上の段は左に実績（画面の幅の20%×256）、右に切り替わる枠（30%、最小376、下の枠まで伸びる）。下の枠は横幅いっぱいで、いつもいちばん下 */
+.hm2 { min-height: 100%; display: flex; flex-direction: column; gap: 16px; }
+.hm2>.top { flex: 1 1 0; min-height: 256px; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; } /* 上の段の高さは中身で決めない（残りの高さ）。中身が多くても下の枠を押し出さない（v2.73） */
+.hm2 .ach { flex: 0 0 20vw; height: 256px; box-sizing: border-box; padding: 12px 16px 14px; gap: 6px; overflow: hidden; }
+.hm2 .ach .achn { padding: 6px 8px; gap: 8px; line-height: 1.35; }
+.hm2 .ach .achn span { white-space: normal; }
+.hm2 .ach .achn svg { width: 18px; height: 18px; flex: none; }
+.hm2 .rot { flex: 0 0 30vw; min-width: 376px; align-self: stretch; box-sizing: border-box; }
+/* 切り替わる枠：上に3つの名前（今の名前に下線と、次へ切り替わるまでの細い線） */
+.rot { gap: 10px; }
+.rot .rtop { display: flex; align-items: flex-start; gap: 14px; }
+.rot [role=tablist] { display: flex; gap: 14px; min-width: 0; }
+.rot [role=tab] {
+  position: relative; padding: 0 0 6px !important; border-radius: 0 !important; background: none; font-size: 14px; color: var(--sb);
+  white-space: nowrap; cursor: pointer;
+}
+.rot [role=tab][aria-selected=true] { color: var(--tx); }
+.rot .pg { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; border-radius: 2px; overflow: hidden; }
+.rot [aria-selected=true] .pg { background: var(--tr); }
+.rot .pg i { display: block; width: 0; height: 100%; background: var(--gk); }
+.rot [aria-selected=true] .pg i { animation: rotfill 8s linear forwards; }
+.rot:hover .pg i, .rot:has(:focus-visible) .pg i { animation-play-state: paused; }
+@keyframes rotfill {
+  from { width: 0; }
+  to { width: 100%; }
+}
+.rot .lk { margin-left: auto; font-size: 14px; color: var(--gk); text-decoration: underline; background: none; white-space: nowrap; cursor: pointer; }
+.rot .rtop .lk { padding-top: 2px !important; }
+.rot .rbody { height: 150px; overflow: hidden; position: relative; }
+/* 切り替わるときは横にすべる（0.3秒。v2.64）。r＝右から入る／右へ抜ける、l＝左 */
+.rpane.out { position: absolute; left: 0; right: 0; top: 0; pointer-events: none; }
+.rpane.in.r { animation: rpInR .3s cubic-bezier(.2,.7,.2,1); }
+.rpane.in.l { animation: rpInL .3s cubic-bezier(.2,.7,.2,1); }
+.rpane.out.l { animation: rpOutL .3s cubic-bezier(.2,.7,.2,1) forwards; }
+.rpane.out.r { animation: rpOutR .3s cubic-bezier(.2,.7,.2,1) forwards; }
+@keyframes rpInR {
+  from { transform: translateX(100%); }
+}
+@keyframes rpInL {
+  from { transform: translateX(-100%); }
+}
+@keyframes rpOutL {
+  to { transform: translateX(-100%); }
+}
+@keyframes rpOutR {
+  to { transform: translateX(100%); }
+}
+.rot .rfoot { display: flex; justify-content: flex-end; }
+.hm2 .rot [role=tablist] { flex: 1; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0; } /* PCは3つの名前を同じ幅に。入りきらないときは「デッキの値…」 */
+.hm2 .rot [role=tab] { font-size: 16px; min-width: 0; }
+.hm2 .rot [role=tab] .t { display: block; overflow: hidden; text-overflow: ellipsis; }
+.hm2 .rot .rbody { flex: 1; min-height: 0; height: auto; }
+.shop6 { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px 10px; padding-top: 6px; }
+.shop6>div { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; }
+.shop6>div>b { font-size: 14px; }
+.mini.big { width: min(100%, var(--sw, 100%)); height: auto; aspect-ratio: 5/7; box-sizing: border-box; }
+.mini.big i { height: 6px; }
+.mini.big b { font-size: 20px; }
+.mini.ins { background: #1B1B1F; border: 0; display: grid; place-items: center; color: #FFC857; }
+.rot [data-tab=shop][role=button] { cursor: pointer; border-radius: var(--r2); }
+.rot [data-tab=shop][role=button]:hover .mini, .rot [data-tab=shop][role=button]:focus-visible .mini {
+  transform: translateY(-3px); box-shadow: 0 6px 14px rgba(0,0,0,.18);
+}
+.rot .mini { transition: transform .15s,box-shadow .15s; }
+.mvr[role=button]:hover, .mvr[role=button]:focus-visible { background: var(--rw); }
+.mvr .rk { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.mvr .fire { flex: none; }
+#lobby.dark .mini.ins { background: #000; box-shadow: 0 0 0 1px #3A3A42; }
+/* PCの次の対戦：左から 次の相手｜対戦する｜手札（デッキの扇）。扇のカードは幅56、手札の列が狭いと小さくなる */
+.hero.hrow { display: grid; grid-template-columns: 200px 280px minmax(0,1fr); align-items: center; gap: 24px; padding: 20px 28px; }
+.hrow .oi { width: 64px; height: 64px; }
+.hrow .gocol { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.hrow .go { width: 100%; height: 72px !important; }
+.hrow .warn { margin: 0; text-align: center; }
+.hrow .fancol { container-type: inline-size; display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; }
+.hrow .fan { --cw:min(56px,calc((100cqw - 24px) / 7.6)); --w:var(--cw); --h:calc(var(--cw) * 1.4); padding: calc(var(--cw) * .97) 12px 4px; }
+.hrow .fan .fc .cv { width: var(--cw) !important; height: var(--h) !important; }

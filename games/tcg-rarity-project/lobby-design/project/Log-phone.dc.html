@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ログ（スマホ）</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:"Noto Sans JP",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+button{font:inherit;cursor:pointer}
+a{color:#7A4A00}
+svg text{font-family:"Noto Sans JP",system-ui,sans-serif}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; color: #1B1B1F; display: flex; flex-direction: column; overflow: hidden; background: #C9C3B8 url('./bg-exchange-phone.jpg') center / cover no-repeat">
+  <div style="display: flex; gap: 8px; margin: 12px 12px 0">
+    <header style="flex: 1; min-width: 0; min-height: 84px; box-sizing: border-box; display: grid; grid-template-columns: auto auto; justify-content: space-between; align-items: center; column-gap: 8px; padding: 6px 12px; background: rgba(255,255,255,.88); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 8px 24px rgba(0,0,0,.14); border-radius: 12px">
+      <div style="min-width: 0"><div style="font-size: 14px; color: #66666E; white-space: nowrap">評価額 <b style="color: #178A4E">▲3,210</b></div><div style="font-size: 24px; font-weight: 900; line-height: 1.25">251,372</div></div>
+      <div style="text-align: right"><div style="font-size: 14px; color: #66666E">所持金</div><div style="font-size: 24px; font-weight: 900; line-height: 1.25">10,900</div></div>
+      <div title="理想の並びとの一致度" style="grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; margin-top: 2px; line-height: 1.4; font-size: 14px; color: #66666E; white-space: nowrap">一致度<span aria-hidden="true" style="flex: 1; height: 6px; border-radius: 3px; background: #E4E2DC; overflow: hidden"><span style="display: block; width: 34%; height: 100%; border-radius: 3px; background: #7A4A00"></span></span><b style="color: #1B1B1F">34%</b></div>
+    </header>
+    <button aria-label="設定" style="width: 84px; flex: none; border: 0; background: rgba(255,255,255,.88); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 8px 24px rgba(0,0,0,.14); border-radius: 12px; color: #1B1B1F; display: grid; place-items: center">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.08 4.85L10.49 1.91L13.51 1.91L13.92 4.85L15.70 5.59L18.07 3.80L20.20 5.93L18.41 8.30L19.15 10.08L22.09 10.49L22.09 13.51L19.15 13.92L18.41 15.70L20.20 18.07L18.07 20.20L15.70 18.41L13.92 19.15L13.51 22.09L10.49 22.09L10.08 19.15L8.30 18.41L5.93 20.20L3.80 18.07L5.59 15.70L4.85 13.92L1.91 13.51L1.91 10.49L4.85 10.08L5.59 8.30L3.80 5.93L5.93 3.80L8.30 5.59ZM15.2 12a3.2 3.2 0 1 1-6.4 0 3.2 3.2 0 0 1 6.4 0z"></path></svg>
+    </button>
+  </div>
+  <div style="flex: 1; min-height: 0; overflow: hidden; padding: 10px 12px; display: flex; flex-direction: column; gap: 10px">
+    <section aria-label="推移" style="background: rgba(255,255,255,.88); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 8px 24px rgba(0,0,0,.14); border-radius: 12px; padding: 12px 14px">
+      <div role="tablist" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; background: #EEECE7; border-radius: 12px; padding: 4px">
+        <button role="tab" aria-selected="true" style="height: 36px; border: 0; border-radius: 9px; background: #FFFFFF; font-size: 14px; font-weight: 700; box-shadow: 0 1px 4px rgba(0,0,0,.12)">評価額</button>
+        <button role="tab" aria-selected="false" style="height: 36px; border: 0; border-radius: 9px; background: transparent; font-size: 14px; font-weight: 700; color: #66666E">多すぎ平均</button>
+      </div>
+      <div style="display: flex; align-items: baseline; gap: 8px; margin-top: 8px"><span style="font-size: 14px; color: #66666E">第12戦のあと</span><b style="font-size: 16px; margin-left: auto">251,372</b><b style="font-size: 14px; color: #178A4E">▲3,210</b></div>
+      <svg width="100%" viewBox="0 0 340 130" role="img" aria-label="評価額の推移" style="display: block"><line x1="60" y1="104.0" x2="328" y2="104.0" stroke="#E4E2DC" stroke-width="1"></line><text x="52" y="108.0" text-anchor="end" font-size="12" fill="#66666E">180,000</text><line x1="60" y1="57.0" x2="328" y2="57.0" stroke="#E4E2DC" stroke-width="1"></line><text x="52" y="61.0" text-anchor="end" font-size="12" fill="#66666E">220,000</text><line x1="60" y1="10.0" x2="328" y2="10.0" stroke="#E4E2DC" stroke-width="1"></line><text x="52" y="14.0" text-anchor="end" font-size="12" fill="#66666E">260,000</text><text x="60.0" y="124" text-anchor="start" font-size="12" fill="#66666E">第1戦</text><text x="181.8" y="124" text-anchor="middle" font-size="12" fill="#66666E">第6戦</text><text x="334.0" y="124" text-anchor="end" font-size="12" fill="#66666E">第12戦</text><line x1="328.0" y1="10" x2="328.0" y2="104" stroke="#9A9DA5" stroke-width="1" stroke-dasharray="3 3"></line><polyline points="60.0,101.2 84.4,95.8 108.7,99.1 133.1,90.3 157.5,80.7 181.8,83.7 206.2,70.3 230.5,61.8 254.9,64.7 279.3,45.5 303.6,23.9 328.0,20.1" fill="none" stroke="#7A4A00" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></polyline><circle cx="328.0" cy="20.1" r="5" fill="#7A4A00" stroke="#FFFFFF" stroke-width="2"></circle></svg>
+    </section>
+
+    <section aria-label="対戦の記録" style="background: rgba(255,255,255,.88); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 8px 24px rgba(0,0,0,.14); border-radius: 12px; padding: 12px 10px; display: flex; flex-direction: column; gap: 4px; flex: 1; min-height: 0; overflow: hidden; position: relative">
+      <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 40px; border-radius: 0 0 12px 12px; background: linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,.95)); z-index: 1"></div>
+      <div style="display: flex; align-items: baseline; padding: 0 6px 4px"><b style="font-size: 16px">対戦の記録</b><span style="margin-left: auto; font-size: 14px; color: #66666E"><span style="display: inline-block; width: 8px; height: 8px; border-radius: 4px; background: #C73A3A; margin-right: 6px"></span>あなたのカードが動いた</span></div>
+      <div style="border-radius: 12px; background: #EEECE7; box-shadow: inset 0 0 0 2px #1B1B1F; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px">
+        <div style="display: flex; align-items: center; gap: 8px; font-size: 14px">
+          <b style="color: #66666E">第12戦</b><span style="width: 24px; height: 24px; border-radius: 7px; background: #FFC857; display: grid; place-items: center; font-weight: 900">ゴ</span><b style="flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">ゴッドレア小林</b>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg>
+        </div>
+        <div style="display: flex; align-items: baseline; gap: 10px"><b style="font-size: 24px; font-weight: 900"><span style="color: #C73A3A">負け</span> 0 対 3</b><b style="font-size: 14px; color: #7A4A00">(+900)</b></div>
+        <div><sc-for list="{{rounds}}" as="k" hint-placeholder-count="3">
+            <div style="display: flex; align-items: center; gap: 10px; padding: 5px 0; border-bottom: 1px solid #E4E2DC; font-size: 14px">
+              <span style="width: 44px; color: #66666E">{{k.k}}</span>
+              <b style="flex: 1">「<span style="color: {{k.wc}}">{{k.win}}</span>」＞「<span style="color: {{k.lc}}">{{k.lose}}</span>」</b>
+              <span style="color: {{k.pc}}">{{k.pt}}</span>
+            </div>
+          </sc-for></div>
+        <div style="display: flex; align-items: center; gap: 6px"><span style="font-size: 14px; color: #66666E; margin-right: 4px">もらったカード</span><sc-for list="{{got}}" as="g" hint-placeholder-count="3">
+            <div style="width: 34px; height: 48px; background: #FFFFFF; border: 1px solid #DEDCD5; border-radius: 4px; display: flex; flex-direction: column; overflow: hidden">
+              <div style="height: 4px; background: {{g.color}}"></div>
+              <div style="flex: 1; display: grid; place-items: center; font-size: 10px; font-weight: 900; color: {{g.color}}; -webkit-text-stroke: .6px #8A8A90">{{g.ab}}</div>
+            </div>
+          </sc-for></div>
+        <div style="display: flex; flex-direction: column; gap: 4px"><sc-for list="{{news}}" as="e" hint-placeholder-count="4">
+            <div style="font-size: 14px; border-radius: 12px; padding: 7px 10px; background: {{e.bg}}"><b style="color: {{e.kc}}; margin-right: 6px">{{e.kind}}</b>{{e.text}}</div>
+          </sc-for></div>
+      </div>
+      <sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+        <div style="display: flex; align-items: center; gap: 8px; padding: 0 8px; height: 44px; border-bottom: 1px solid #E4E2DC; font-size: 14px">
+          <b style="width: 54px; color: #66666E; white-space: nowrap">{{r.n}}</b>
+          <span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700">{{r.name}}</span>
+          <span style="{{r.mine}}; width: 8px; height: 8px; border-radius: 4px; background: #C73A3A" title="あなたのカードが動いた"></span>
+          <b style="color: {{r.rc}}">{{r.res}}</b>
+          <b style="width: 44px; text-align: right">{{r.score}}</b>
+          <b style="width: 64px; text-align: right; color: #7A4A00">{{r.money}}</b>
+        </div>
+      </sc-for>
+    </section>
+  </div>
+
+  <nav aria-label="ロビーの画面" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; align-items: end; background: rgba(255,255,255,.90); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); padding: 6px 8px 18px">
+    <sc-for list="{{nav}}" as="t" hint-placeholder-count="5">
+      <button aria-current="{{t.cur}}" style="height: {{t.h}}px; margin-top: {{t.mt}}px; border: 0; border-radius: 12px; background: {{t.bg}}; color: {{t.fg}}; box-shadow: {{t.sh}}, inset 0 0 0 1.5px {{t.bd}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 14px; font-weight: {{t.fw}}">
+        <svg width="{{t.ic}}" height="{{t.ic}}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg>{{t.label}}
+      </button>
+    </sc-for>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {"rows": [{"n": "第11戦", "name": "サンダー田中", "ic": "サ", "res": "勝ち", "rc": "#7A4A00", "score": "3 対 1", "money": "+14,600", "got": "2枚", "mine": "display: none", "bg": "transparent", "bd": "transparent"}, {"n": "第10戦", "name": "クリア伊藤", "ic": "ク", "res": "勝ち", "rc": "#7A4A00", "score": "3 対 2", "money": "+9,800", "got": "2枚", "mine": "display: inline-block", "bg": "transparent", "bd": "transparent"}, {"n": "第9戦", "name": "傑作鈴木", "ic": "傑", "res": "負け", "rc": "#C73A3A", "score": "1 対 3", "money": "+2,100", "got": "1枚", "mine": "display: none", "bg": "transparent", "bd": "transparent"}, {"n": "第8戦", "name": "テネシン松本", "ic": "テ", "res": "勝ち", "rc": "#7A4A00", "score": "3 対 0", "money": "+18,200", "got": "3枚", "mine": "display: inline-block", "bg": "transparent", "bd": "transparent"}, {"n": "第7戦", "name": "毛木村", "ic": "毛", "res": "負け", "rc": "#C73A3A", "score": "2 対 3", "money": "+3,400", "got": "2枚", "mine": "display: none", "bg": "transparent", "bd": "transparent"}, {"n": "第6戦", "name": "SSランク林", "ic": "S", "res": "勝ち", "rc": "#7A4A00", "score": "3 対 1", "money": "+7,700", "got": "1枚", "mine": "display: none", "bg": "transparent", "bd": "transparent"}, {"n": "第5戦", "name": "エクストラ高橋", "ic": "エ", "res": "勝ち", "rc": "#7A4A00", "score": "3 対 2", "money": "+6,300", "got": "2枚", "mine": "display: inline-block", "bg": "transparent", "bd": "transparent"}, {"n": "第4戦", "name": "ハッシュ渡辺", "ic": "ハ", "res": "負け", "rc": "#C73A3A", "score": "0 対 3", "money": "+600", "got": "3枚", "mine": "display: none", "bg": "transparent", "bd": "transparent"}, {"n": "第3戦", "name": "プラチナ井上", "ic": "プ", "res": "勝ち", "rc": "#7A4A00", "score": "3 対 1", "money": "+11,900", "got": "1枚", "mine": "display: none", "bg": "transparent", "bd": "transparent"}, {"n": "第2戦", "name": "ヨビ斎藤", "ic": "ヨ", "res": "負け", "rc": "#C73A3A", "score": "1 対 3", "money": "+1,500", "got": "2枚", "mine": "display: none", "bg": "transparent", "bd": "transparent"}, {"n": "第1戦", "name": "シーボーギウム清水", "ic": "シ", "res": "勝ち", "rc": "#7A4A00", "score": "3 対 2", "money": "+5,200", "got": "2枚", "mine": "display: none", "bg": "transparent", "bd": "transparent"}], "rounds": [{"k": "1回目", "win": "OCU", "lose": "TRP", "wc": "#1B1B1F", "lc": "#7A4A00", "pt": "相手に1点", "pc": "#66666E"}, {"k": "2回目", "win": "TCG", "lose": "KHS", "wc": "#1B1B1F", "lc": "#7A4A00", "pt": "相手に1点", "pc": "#66666E"}, {"k": "3回目", "win": "Yi", "lose": "1E-3", "wc": "#1B1B1F", "lc": "#7A4A00", "pt": "相手に1点", "pc": "#66666E"}], "news": [{"text": "急騰：「ハラショー」「毛」", "bg": "#FBE3E0", "kind": "速報", "kc": "#178A4E"}, {"text": "「ピンクダイヤモンド」がバブル崩壊", "bg": "rgba(244,243,239,.9)", "kind": "速報", "kc": "#C73A3A"}], "got": [{"ab": "OCU", "color": "#8A3B9A"}, {"ab": "TCG", "color": "#FF69B4"}, {"ab": "Yi", "color": "#34495E"}], "nav": [{"label": "ログ", "icon": "M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z", "bg": "#1B1B1F", "fg": "#FFFFFF", "cur": "page", "h": 56, "mt": 0, "sh": "0 0 0 0 transparent", "bd": "transparent", "fw": 700, "ic": 22}, {"label": "相場", "icon": "M4 18l5-6 4 3 7-9", "bg": "transparent", "fg": "#1B1B1F", "cur": "false", "h": 56, "mt": 0, "sh": "0 0 0 0 transparent", "bd": "transparent", "fw": 700, "ic": 22}, {"label": "ホーム", "icon": "M4 11l8-7 8 7v9H4v-9z", "bg": "#FFFFFF", "fg": "#1B1B1F", "cur": "false", "h": 68, "mt": -22, "sh": "0 8px 20px rgba(0,0,0,.30)", "bd": "#1B1B1F", "fw": 900, "ic": 26}, {"label": "デッキ", "icon": "M8 3h11v15H8zM5 7v14h11", "bg": "transparent", "fg": "#1B1B1F", "cur": "false", "h": 56, "mt": 0, "sh": "0 0 0 0 transparent", "bd": "transparent", "fw": 700, "ic": 22}, {"label": "市場", "icon": "M5 8h14l-1 12H6L5 8zM9 8V6a3 3 0 0 1 6 0v2", "bg": "transparent", "fg": "#1B1B1F", "cur": "false", "h": 56, "mt": 0, "sh": "0 0 0 0 transparent", "bd": "transparent", "fw": 700, "ic": 22}]};
+  }
+}
+</script>
+</body>
+</html>

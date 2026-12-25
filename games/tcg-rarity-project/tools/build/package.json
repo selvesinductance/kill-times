@@ -1,0 +1,1 @@
+{"name":"build-tools","private":true,"description":"ゲームを組み立てる道具。入れ直すとき：cd tools/build && npm install","dependencies":{"acorn":"*","esbuild":"*","postcss":"^8.5.35","prettier":"*","terser":"^5.51.4"}}

@@ -1,0 +1,74 @@
+/* ログ */
+.charts { padding: 16px 20px; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; margin-bottom: 16px; }
+.charts svg { display: block; width: 100%; height: auto; }
+.charts text { font-family: inherit; font-size: 12px; fill: var(--sb); }
+.lg2 { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+.lglist { flex: 6 1 420px; min-width: 0; padding: 14px 12px; display: flex; flex-direction: column; gap: 2px; max-height: 620px; overflow: auto; }
+.lgr {
+  display: flex; align-items: center; gap: 10px; padding: 0 10px; height: 46px; border-radius: var(--r); font-size: 14px; cursor: pointer;
+  flex: none;
+}
+.lgr[aria-selected=true] { background: var(--sg); box-shadow: inset 0 0 0 2px var(--tx); }
+.lgr .no { width: 54px; color: var(--sb); font-weight: 700; white-space: nowrap; }
+.lgr .ic {
+  width: 28px; height: 28px; border-radius: var(--r2); background: #FFC857; color: #1B1B1F; display: grid; place-items: center; font-weight: 900;
+  flex: none;
+}
+.lgr .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
+.dot { width: 8px; height: 8px; border-radius: 4px; background: #C73A3A; flex: none; display: inline-block; }
+.win { color: var(--gk); }
+.lose { color: var(--dnc); }
+.lgdet { flex: 5 1 340px; min-width: 0; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; }
+.lgdet .res { font-size: 40px; font-weight: 900; line-height: 1.15; }
+.rnd { display: flex; align-items: center; gap: 10px; padding: 5px 0; border-bottom: 1px solid var(--ln); font-size: 14px; }
+.rnd .k { width: 44px; color: var(--sb); }
+.rnd b { flex: 1; }
+.me { color: var(--gk); }
+.achl { display: flex; flex-direction: column; gap: 6px; padding: 14px 12px; }
+.achr { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: var(--r); background: var(--rw); font-size: 14px; }
+.achr .t { font-weight: 700; }
+.achr.done .t { color: var(--gk); }
+.achs { display: flex; flex-direction: column; gap: 14px; }
+.achl .tl { flex-wrap: wrap; row-gap: 0; }
+.achr>svg { flex: none; }
+.achr .rt { flex: none; display: flex; align-items: center; gap: 12px; }
+.achw { white-space: nowrap; font-size: 14px; }
+#lobby .achr .btn { flex: none; height: 40px; padding: 0 16px; font-size: 14px; white-space: nowrap; }
+.achg { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.achg .gauge { flex: 0 1 280px; }
+.achg .sb { flex: none; font-size: 12px; white-space: nowrap; }
+.achc { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 2px; }
+.achc span { display: inline-flex; align-items: center; gap: 4px; }
+.achc svg { flex: none; }
+.achr .t, .achc span { word-break: auto-phrase; } /* 言葉の途中で折り返さない（v3.50） */
+.achc .ok svg { color: var(--upc); }
+.achc .ng svg { color: var(--dnc); }
+.achc .no svg { color: var(--sb); }
+.achr.got .t, .achr.got>svg, .achr.got .achw { color: var(--sb); }
+.achr.got .achw { font-weight: 400; }
+.achr.got .gauge i { background: var(--sb); } /* 受け取り済みは薄い黒（v2.91） */
+.achb {
+  display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 7px; box-sizing: border-box; border-radius: 99px;
+  background: var(--gold); color: var(--ink); font-size: 12px; font-weight: 700; line-height: 1;
+} /* 受け取れる報酬の数（v2.90） */
+.lnav .achb { margin-left: auto; }
+.tabsw button { display: flex; align-items: center; justify-content: center; }
+.tabsw .achb { margin-left: 8px; }
+#lFoot .achb { position: absolute; top: 2px; left: calc(50% + 4px); min-width: 20px; height: 20px; padding: 0 6px; }
+#lobby .achgo { flex: none; height: 40px; font-size: 14px; }
+@media (max-width:760px) {
+  #pkFoot.acts3 .btn.line { padding-left: 10px; padding-right: 10px; white-space: nowrap; line-height: 1.2; }
+  #pkFoot.acts3 .fr0 { display: block; font-size: 12px; }
+} /* スマホ：もらったパックが残っているときの「（無料）」は2行目に（v3.00） */
+@media (max-width:760px) {
+  .achr .rt { flex-direction: column; align-items: flex-end; gap: 6px; }
+  .achg .gauge { flex: 1 1 auto; }
+  .achg .sb { flex: 0 1 auto; white-space: normal; }
+}
+@media (max-width:760px) {
+  .charts { grid-template-columns: minmax(0,1fr); padding: 12px 14px; gap: 10px; }
+  .lglist { max-height: none; padding: 10px; }
+  .lgr { gap: 8px; padding: 0 6px; }
+  .lgr .ic { display: none; }
+  .lgdet .res { font-size: 24px; }
+}

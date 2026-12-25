@@ -1,0 +1,49 @@
+.ov { position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; padding: 16px; }
+/* タイトル（v3.16）：うしろはゆっくり流れるカードの壁。題とボタンは同じ横幅（PCは512px、スマホは画面の幅-48px）。
+   --u は幅512pxのときの1px。字の大きさはPCで 16／80／29／44／80／141px の整数で、ほかの幅でも同じ比率。left・top は字の実際の端がボタンの端にそろうように決めた値（作り方：title-design/gen/ink4.py） */
+#title {
+  --bh:62px; --gp:14px; --gt:34px; --u:min(1px,calc((100vw - 48px)/512),calc((100vh - 40px - var(--gt) - var(--gp)*2 - var(--bh)*3)/335));
+  justify-content: flex-start; padding: 0 0 0 clamp(24px,6.9vw,140px); background: #101014; overflow: hidden; transition: opacity .35s;
+  touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+}
+#title.hide { display: flex !important; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .35s,visibility 0s .35s; }
+#tWall, #title .tsc { position: absolute; inset: 0; width: 100%; height: 100%; }
+#title .tsc { background: linear-gradient(90deg,rgba(12,12,16,.94),rgba(12,12,16,.9) 520px,rgba(12,12,16,.42) 830px,rgba(12,12,16,.18) 1280px); }
+#title .tbox { position: relative; width: calc(var(--u)*512); }
+#title h1 {
+  position: relative; margin: 0 0 var(--gt); height: calc(var(--u)*335); font-weight: 900; font-feature-settings: "palt"; letter-spacing: 0;
+  color: #fff; white-space: nowrap; text-shadow: 0 2px 16px rgba(0,0,0,.45);
+}
+#title h1 span { position: absolute; line-height: 1; }
+#title .t0 { font-size: calc(var(--u)*16); left: calc(var(--u)*0); top: calc(var(--u)*-2); }
+#title .t1 { font-size: calc(var(--u)*80); left: calc(var(--u)*-2.4); top: calc(var(--u)*17.2); }
+#title .t2 { font-size: calc(var(--u)*29); left: calc(var(--u)*157.5); top: calc(var(--u)*64.9); }
+#title .t3 { font-size: calc(var(--u)*44); left: calc(var(--u)*-0.9); top: calc(var(--u)*138.9); }
+#title .t4 { font-size: calc(var(--u)*80); left: calc(var(--u)*81.4); top: calc(var(--u)*105.2); }
+#title .t5 { font-size: calc(var(--u)*141); left: calc(var(--u)*-6.3); top: calc(var(--u)*190.2); }
+#title .t0 { font-weight: 700; color: #D7D7DC; font-size: max(9px,calc(var(--u)*16)); }
+#title .t5 { color: var(--gold); }
+#title.quiet .btn:focus-visible { outline: none; }
+#title .acts { display: flex; flex-direction: column; gap: var(--gp); }
+#tNg { position: absolute; left: 0; right: 0; top: 100%; margin: 10px 0 0; font-size: 14px; line-height: 1.4; color: #fff; word-break: auto-phrase; }
+#title .acts .btn { width: 100%; height: var(--bh); border-radius: var(--r); font-size: 24px; font-weight: 900; padding: 0; }
+#title .acts .btn.line { background-color: rgba(27,27,31,.72); border: 1.5px solid #fff; color: #fff; }
+/* 残りの用意ができるまでの、押せないボタン（v3.61）。うしろのカードの字が透けないように、薄くせずに暗い色にする */
+#title .acts .btn:disabled { opacity: 1; cursor: progress; }
+#title .acts .btn.pri:disabled { background: #705A2F; }
+#title .acts .btn.line:disabled { color: rgba(255,255,255,.4); border-color: rgba(255,255,255,.4); }
+@media (max-width:760px) {
+  #title { --bh:56px; --gp:12px; --gt:30px; justify-content: center; padding: 0 0 32px; }
+  #title .tsc { background: rgba(12,12,16,.74); }
+}
+@media (max-height:520px) {
+  #title { --bh:46px; --gp:8px; --gt:16px; padding-bottom: 0; }
+  #title .acts .btn { font-size: 16px; font-weight: 700; }
+}
+/* 低い画面では、ボタンの下の知らせが切れないように、ボタンに近づけて1行にする */
+@media (max-height:650px) {
+  #tNg { margin: 2px 0 0; line-height: 1.2; }
+}
+@media (max-height:520px) {
+  #tNg { white-space: nowrap; }
+}

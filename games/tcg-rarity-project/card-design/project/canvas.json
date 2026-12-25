@@ -1,0 +1,114 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-24T01:45:00Z"
+ },
+ "title": "カードのくわしい説明の案",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "案1 ことばの解説（PC）"
+  },
+  "A1-phone.dc.html": {
+   "x": 1360,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "案1（スマホ）"
+  },
+  "A2-pc.dc.html": {
+   "x": 0,
+   "y": 964,
+   "w": 1280,
+   "h": 800,
+   "title": "案2 銘柄のページ（PC）"
+  },
+  "A2-phone.dc.html": {
+   "x": 1360,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "案2（スマホ）"
+  },
+  "A3-pc.dc.html": {
+   "x": 0,
+   "y": 1928,
+   "w": 1280,
+   "h": 800,
+   "title": "案3 数字だけ（PC）"
+  },
+  "A3-phone.dc.html": {
+   "x": 1360,
+   "y": 1928,
+   "w": 390,
+   "h": 844,
+   "title": "案3（スマホ）"
+  },
+  "A4-pc.dc.html": {
+   "x": 0,
+   "y": 2892,
+   "w": 1280,
+   "h": 800,
+   "title": "案4 横に出る（PC）"
+  },
+  "A4-phone.dc.html": {
+   "x": 1360,
+   "y": 2892,
+   "w": 390,
+   "h": 844,
+   "title": "案4 下から出る（スマホ）"
+  },
+  "A2a-pc.dc.html": {
+   "x": 1830,
+   "y": 964,
+   "w": 1280,
+   "h": 800,
+   "title": "案2-A 線でつなぐ（PC）"
+  },
+  "A2a-phone.dc.html": {
+   "x": 3190,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "案2-A（スマホ）"
+  },
+  "A2b-pc.dc.html": {
+   "x": 1830,
+   "y": 1928,
+   "w": 1280,
+   "h": 800,
+   "title": "案2-B ものさしをそろえる（PC）"
+  },
+  "A2b-phone.dc.html": {
+   "x": 3190,
+   "y": 1928,
+   "w": 390,
+   "h": 844,
+   "title": "案2-B（スマホ）"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "A1-phone.dc.html",
+  "A2-pc.dc.html",
+  "A2-phone.dc.html",
+  "A3-pc.dc.html",
+  "A3-phone.dc.html",
+  "A4-pc.dc.html",
+  "A4-phone.dc.html",
+  "A2a-pc.dc.html",
+  "A2a-phone.dc.html",
+  "A2b-pc.dc.html",
+  "A2b-phone.dc.html"
+ ],
+ "notes": {},
+ "designSystems": []
+}

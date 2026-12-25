@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>B 銘柄ティッカー型</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#555}a:hover{color:#222}
+@keyframes rgbspin{to{filter:hue-rotate(360deg)}}
+.gaming{animation:rgbspin 4s linear infinite}
+.rgbtext{background:linear-gradient(90deg,#FF0000,#00C853,#0040FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.edge{-webkit-text-stroke:2px #A0A0A0;paint-order:stroke fill}
+.edge-thin{-webkit-text-stroke:1px #A0A0A0}
+</style>
+</helmet>
+<div style="width: 1460px; height: 440px; box-sizing: border-box; padding: 45px 40px; background: #EFEDE8; display: flex; gap: 32px; justify-content: center; align-items: center; font-family: 'Noto Sans JP', sans-serif; color: #1B1B1F">
+
+<div style="position: relative; width: 250px; height: 350px; box-sizing: border-box; border-radius: 14px; overflow: hidden; background: #FFFFFF; display: flex; flex-direction: column; box-shadow: 0 1px 3px rgba(0,0,0,0.12)">
+<svg style="position: absolute; left: 13px; top: 50px; filter: drop-shadow(0 0 3px #FF5722) drop-shadow(0 0 6px #FFAB40)" width="14" height="16" viewBox="0 0 14 16" fill="#FF7043" stroke="#D84315" stroke-width="1.6" stroke-linejoin="round" role="img" aria-label="過熱度"><path d="M7 1c.5 2.8 4.5 4.6 4.5 8.6A4.5 4.5 0 0 1 2.5 9.6c0-1.8 1-3 2-3.8.2 1.4.9 2.2 1.8 2.5C6.6 6.4 6.2 3.6 7 1z"></path></svg>
+<div style="position: absolute; left: 16px; top: 70px; height: 222px; width: 8px; border-radius: 4px; background: #ECECEF; overflow: hidden"><div style="position: absolute; left: 0; right: 0; bottom: 0; height: 82%; background: linear-gradient(to top, #FFD54F, #FF7043 60%, #D32F2F); background-size: 8px 222px; background-position: bottom"></div></div><div title="過熱度：82 / 100 (最低：48)&#10;過熱度が高いので、バブル崩壊が起きやすくなっています。&#10;下げるには、しばらくデッキから外して休ませましょう(4回休ませると75を下回る)。" style="position: absolute; z-index: 2; left: 6px; top: 46px; width: 28px; height: 250px; cursor: help"></div>
+<div style="position: absolute; left: 14px; width: 12px; height: 1px; background: #A0A0A0; top: 184.7px"></div>
+<div style="height: 12px; background: #4169E1"></div>
+<div style="display: flex; justify-content: space-between; align-items: flex-start; padding: 10px 14px 0; font-size: 11px; color: #5A5A60">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 13px; color: #1B1B1F">GR</span>
+<div title="「次はバブル崩壊」— 関係者筋" style="max-width: 150px; box-sizing: border-box; background: #EEF1F5; border-radius: 4px; padding: 3px 6px; display: flex; flex-direction: column; align-items: flex-end"><div style="display: flex; align-items: center; max-width: 100%; font-size: 10px; font-weight: 700; line-height: 1.3; color: #2E3644; white-space: nowrap"><span style="flex: none">「</span><span style="overflow: hidden; text-overflow: ellipsis; min-width: 0">次はバブル崩壊</span><span style="flex: none">」</span></div><div style="display: flex; align-items: center; gap: 3px; font-size: 8.5px; line-height: 1.3; color: #5F6B7D; white-space: nowrap"><svg style="flex: none" width="10" height="9" viewBox="0 0 14 12" fill="none" stroke="currentColor" stroke-width="1.3" role="img" aria-label="インサイダー情報"><path d="M1 6s2.2-4 6-4 6 4 6 4-2.2 4-6 4-6-4-6-4z"/><circle cx="7" cy="6" r="1.8"/></svg>— 関係者筋</div></div>
+</div>
+<div style="flex: 1"></div>
+<div class="edge" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 56px; line-height: 1; letter-spacing: -2px; position: absolute; left: 0; right: 0; top: calc(50% - 30px); transform: translateY(-50%); text-align: center; color: #4169E1">GR</div>
+<div style="position: absolute; left: 14px; right: 14px; top: calc(50% + 6px); font-weight: 900; font-size: 17px; text-align: center; line-height: 1.35">ゴッドレア</div>
+<div style="padding: 0 14px 8px; text-align: right; font-size: 11px; font-weight: 700; line-height: 1.2; color: #5A5A60; white-space: nowrap">レア</div><div title="カードの値段：9,812&#10;順位：12位 (+3)" style="position: relative; background: #1B1B1F; color: #FFFFFF; padding: 10px 14px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: baseline">
+<div style="display: flex; justify-content: space-between; align-items: baseline; min-width: 0"><span style="font-size: 11px; color: #C9C9CE">相場</span><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; white-space: nowrap; color: #FF9EA8">12</span></div>
+<span style="font-weight: 700; font-size: 18px; color: #FF9EA8">位</span>
+<div style="display: flex; justify-content: space-between; align-items: baseline; min-width: 0"><span style="position: relative; top: 4px; margin-left: 2px; font-size: 11px; font-weight: 700; white-space: nowrap; color: #7CE0A3">▲3</span></div>
+<span style="position: absolute; top: 4px; right: 10px; font-family: 'Space Grotesk', sans-serif; font-size: 9px; color: #8A8A90">9,812</span>
+</div>
+</div>
+
+<div style="position: relative; width: 250px; height: 350px; box-sizing: border-box; border-radius: 14px; overflow: hidden; background: #FFFFFF; display: flex; flex-direction: column; box-shadow: 0 1px 3px rgba(0,0,0,0.12)">
+<svg style="position: absolute; left: 13px; top: 50px" width="14" height="16" viewBox="0 0 14 16" fill="none" stroke="#D84315" stroke-width="1.6" stroke-linejoin="round" role="img" aria-label="過熱度"><path d="M7 1c.5 2.8 4.5 4.6 4.5 8.6A4.5 4.5 0 0 1 2.5 9.6c0-1.8 1-3 2-3.8.2 1.4.9 2.2 1.8 2.5C6.6 6.4 6.2 3.6 7 1z"></path></svg>
+<div style="position: absolute; left: 16px; top: 70px; height: 222px; width: 8px; border-radius: 4px; background: #ECECEF; overflow: hidden"><div style="position: absolute; left: 0; right: 0; bottom: 0; height: 35%; background: linear-gradient(to top, #FFD54F, #FF7043 60%, #D32F2F); background-size: 8px 222px; background-position: bottom"></div></div><div title="過熱度：35 / 100 (最低：0)" style="position: absolute; z-index: 2; left: 6px; top: 46px; width: 28px; height: 250px; cursor: help"></div>
+<div style="height: 12px; background: #2ECC71"></div>
+<div style="display: flex; justify-content: space-between; align-items: flex-start; padding: 10px 14px 0; font-size: 11px; color: #5A5A60">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 13px; color: #1B1B1F">OKO6</span>
+<div title="「OKO6、取引停止」— レアリティ市況通信" style="max-width: 150px; box-sizing: border-box; background: #EEF1F5; border-radius: 4px; padding: 3px 6px; display: flex; flex-direction: column; align-items: flex-end"><div style="display: flex; align-items: center; max-width: 100%; font-size: 10px; font-weight: 700; line-height: 1.3; color: #2E3644; white-space: nowrap"><span style="flex: none">「</span><span style="overflow: hidden; text-overflow: ellipsis; min-width: 0">OKO6、取引停止</span><span style="flex: none">」</span></div><div style="display: flex; align-items: center; gap: 3px; font-size: 8.5px; line-height: 1.3; color: #5F6B7D; white-space: nowrap"><svg style="flex: none" width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" role="img" aria-label="市況ニュース"><rect x="1" y="1.5" width="10" height="9" rx="1"/><path d="M3 4h6M3 6h6M3 8h4"/></svg>— レアリティ市況通信</div></div>
+</div>
+<div style="flex: 1"></div>
+<div class="edge" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 56px; line-height: 1; letter-spacing: -2px; position: absolute; left: 0; right: 0; top: calc(50% - 30px); transform: translateY(-50%); text-align: center; color: #2ECC71">OKO6</div>
+<div style="position: absolute; left: 14px; right: 14px; top: calc(50% + 6px); font-weight: 900; font-size: 17px; text-align: center; line-height: 1.35">激おこスティックファイナリアリティぷんぷんドリーム</div>
+<div style="padding: 0 14px 8px; text-align: right; font-size: 11px; font-weight: 700; line-height: 1.2; color: #5A5A60; white-space: nowrap">ネットミーム</div><div title="カードの値段：4,310&#10;順位：順位表の外（取引停止中）" style="position: relative; background: #1B1B1F; color: #FFFFFF; padding: 10px 14px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: baseline">
+<div style="display: flex; justify-content: space-between; align-items: baseline; min-width: 0"><span style="font-size: 11px; color: #C9C9CE">相場</span><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; white-space: nowrap; color: #8A8A90">—</span></div>
+<span style="font-weight: 700; font-size: 18px; color: #8A8A90">位</span>
+<div style="display: flex; justify-content: space-between; align-items: baseline; min-width: 0"><span></span><span style="font-size: 11px; color: #8A8A90; white-space: nowrap">順位表の外</span></div>
+<span style="position: absolute; top: 4px; right: 10px; font-family: 'Space Grotesk', sans-serif; font-size: 9px; color: #8A8A90">4,310</span>
+</div>
+</div>
+
+<div style="position: relative; width: 250px; height: 350px; box-sizing: border-box; border-radius: 14px; overflow: hidden; background: #FFFFFF; display: flex; flex-direction: column; box-shadow: 0 1px 3px rgba(0,0,0,0.12)">
+<svg style="position: absolute; left: 13px; top: 50px" width="14" height="16" viewBox="0 0 14 16" fill="none" stroke="#D84315" stroke-width="1.6" stroke-linejoin="round" role="img" aria-label="過熱度"><path d="M7 1c.5 2.8 4.5 4.6 4.5 8.6A4.5 4.5 0 0 1 2.5 9.6c0-1.8 1-3 2-3.8.2 1.4.9 2.2 1.8 2.5C6.6 6.4 6.2 3.6 7 1z"></path></svg>
+<div style="position: absolute; left: 16px; top: 70px; height: 222px; width: 8px; border-radius: 4px; background: #ECECEF; overflow: hidden"><div style="position: absolute; left: 0; right: 0; bottom: 0; height: 60%; background: linear-gradient(to top, #FFD54F, #FF7043 60%, #D32F2F); background-size: 8px 222px; background-position: bottom"></div></div><div title="過熱度：60 / 100 (最低：11)" style="position: absolute; z-index: 2; left: 6px; top: 46px; width: 28px; height: 250px; cursor: help"></div>
+<div style="position: absolute; left: 14px; width: 12px; height: 1px; background: #A0A0A0; top: 268.1px"></div>
+<div class="gaming" style="height: 12px; background: linear-gradient(90deg, #FF0000, #00FF00, #0000FF)"></div>
+<div style="display: flex; justify-content: space-between; align-items: flex-start; padding: 10px 14px 0; font-size: 11px; color: #5A5A60">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 13px; color: #1B1B1F">GMN</span>
+<div title="「高級レア系に買い集中か」— Zのトレンド" style="max-width: 150px; box-sizing: border-box; background: #EEF1F5; border-radius: 4px; padding: 3px 6px; display: flex; flex-direction: column; align-items: flex-end"><div style="display: flex; align-items: center; max-width: 100%; font-size: 10px; font-weight: 700; line-height: 1.3; color: #2E3644; white-space: nowrap"><span style="flex: none">「</span><span style="overflow: hidden; text-overflow: ellipsis; min-width: 0">高級レア系に買い集中か</span><span style="flex: none">」</span></div><div style="display: flex; align-items: center; gap: 3px; font-size: 8.5px; line-height: 1.3; color: #5F6B7D; white-space: nowrap"><svg style="flex: none" width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" role="img" aria-label="市況ニュース"><rect x="1" y="1.5" width="10" height="9" rx="1"/><path d="M3 4h6M3 6h6M3 8h4"/></svg>— Zのトレンド</div></div>
+</div>
+<div style="flex: 1"></div>
+<div class="gaming rgbtext edge-thin" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 56px; line-height: 1; letter-spacing: -2px; position: absolute; left: 0; right: 0; top: calc(50% - 30px); transform: translateY(-50%); text-align: center">GMN</div>
+<div style="position: absolute; left: 14px; right: 14px; top: calc(50% + 6px); font-weight: 900; font-size: 17px; text-align: center; line-height: 1.35">ゲーミング</div>
+<div style="padding: 0 14px 8px; text-align: right; font-size: 11px; font-weight: 700; line-height: 1.2; color: #5A5A60; white-space: nowrap">高級レア</div><div title="カードの値段：6,052&#10;順位：431位 (-27)" style="position: relative; background: #1B1B1F; color: #FFFFFF; padding: 10px 14px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: baseline">
+<div style="display: flex; justify-content: space-between; align-items: baseline; min-width: 0"><span style="font-size: 11px; color: #C9C9CE">相場</span><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; white-space: nowrap">431</span></div>
+<span style="font-weight: 700; font-size: 18px">位</span>
+<div style="display: flex; justify-content: space-between; align-items: baseline; min-width: 0"><span style="position: relative; top: 4px; margin-left: 2px; font-size: 11px; font-weight: 700; white-space: nowrap; color: #FF8A80">▼27</span></div>
+<span style="position: absolute; top: 4px; right: 10px; font-family: 'Space Grotesk', sans-serif; font-size: 9px; color: #8A8A90">6,052</span>
+</div>
+</div>
+
+
+<div style="position: relative; width: 250px; height: 350px; box-sizing: border-box; border-radius: 14px; overflow: hidden; background: #FFFFFF; display: flex; flex-direction: column; box-shadow: 0 1px 3px rgba(0,0,0,0.12)">
+<svg style="position: absolute; left: 13px; top: 50px" width="14" height="16" viewBox="0 0 14 16" fill="none" stroke="#D84315" stroke-width="1.6" stroke-linejoin="round" role="img" aria-label="過熱度"><path d="M7 1c.5 2.8 4.5 4.6 4.5 8.6A4.5 4.5 0 0 1 2.5 9.6c0-1.8 1-3 2-3.8.2 1.4.9 2.2 1.8 2.5C6.6 6.4 6.2 3.6 7 1z"></path></svg>
+<div style="position: absolute; left: 16px; top: 70px; height: 222px; width: 8px; border-radius: 4px; background: #ECECEF; overflow: hidden"><div style="position: absolute; left: 0; right: 0; bottom: 0; height: 45%; background: linear-gradient(to top, #FFD54F, #FF7043 60%, #D32F2F); background-size: 8px 222px; background-position: bottom"></div></div><div title="過熱度：45 / 100 (最低：40)" style="position: absolute; z-index: 2; left: 6px; top: 46px; width: 28px; height: 250px; cursor: help"></div>
+<div style="position: absolute; left: 14px; width: 12px; height: 1px; background: #A0A0A0; top: 203.5px"></div>
+<div style="height: 12px; background: #418FDE"></div>
+<div style="display: flex; justify-content: space-between; align-items: flex-start; padding: 10px 14px 0; font-size: 11px; color: #5A5A60">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 13px; color: #1B1B1F">UTokyo</span>
+<div title="「UTokyo、暴落へ」— レアリティ市況通信&#10;「あの記事はガセ」— 関係者筋" style="max-width: 150px; box-sizing: border-box; background: #EEF1F5; border-radius: 4px; padding: 3px 6px; display: flex; flex-direction: column; align-items: flex-end"><div style="display: flex; align-items: center; max-width: 100%; font-size: 10px; font-weight: 700; line-height: 1.3; color: #2E3644; white-space: nowrap"><span style="flex: none">「</span><span style="overflow: hidden; text-overflow: ellipsis; min-width: 0">UTokyo、暴落へ</span><span style="flex: none">」</span><span style="display: inline-flex; justify-content: center; flex: none; width: 11px; margin-left: 3px; color: #5F6B7D"><svg style="flex: none" width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" role="img" aria-label="市況ニュース"><rect x="1" y="1.5" width="10" height="9" rx="1"/><path d="M3 4h6M3 6h6M3 8h4"/></svg></span></div><div style="display: flex; align-items: center; max-width: 100%; font-size: 10px; font-weight: 700; line-height: 1.3; color: #2E3644; white-space: nowrap"><span style="flex: none">「</span><span style="overflow: hidden; text-overflow: ellipsis; min-width: 0">あの記事はガセ</span><span style="flex: none">」</span><span style="display: inline-flex; justify-content: center; flex: none; width: 11px; margin-left: 3px; color: #5F6B7D"><svg style="flex: none" width="10" height="9" viewBox="0 0 14 12" fill="none" stroke="currentColor" stroke-width="1.3" role="img" aria-label="インサイダー情報"><path d="M1 6s2.2-4 6-4 6 4 6 4-2.2 4-6 4-6-4-6-4z"/><circle cx="7" cy="6" r="1.8"/></svg></span></div></div>
+</div>
+<div style="flex: 1"></div>
+<div class="edge" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 56px; line-height: 1; letter-spacing: -2px; position: absolute; left: 0; right: 0; top: calc(50% - 30px); transform: translateY(-50%); text-align: center; color: #418FDE">UTokyo</div>
+<div style="position: absolute; left: 14px; right: 14px; top: calc(50% + 6px); font-weight: 900; font-size: 17px; text-align: center; line-height: 1.35">東京大学</div>
+<div style="padding: 0 14px 8px; text-align: right; font-size: 11px; font-weight: 700; line-height: 1.2; color: #5A5A60; white-space: nowrap">大学</div><div title="カードの値段：8,964&#10;順位：87位 (+12)" style="position: relative; background: #1B1B1F; color: #FFFFFF; padding: 10px 14px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: baseline">
+<div style="display: flex; justify-content: space-between; align-items: baseline; min-width: 0"><span style="font-size: 11px; color: #C9C9CE">相場</span><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; white-space: nowrap">87</span></div>
+<span style="font-weight: 700; font-size: 18px">位</span>
+<div style="display: flex; justify-content: space-between; align-items: baseline; min-width: 0"><span style="position: relative; top: 4px; margin-left: 2px; font-size: 11px; font-weight: 700; white-space: nowrap; color: #7CE0A3">▲12</span></div>
+<span style="position: absolute; top: 4px; right: 10px; font-family: 'Space Grotesk', sans-serif; font-size: 9px; color: #8A8A90">8,964</span>
+</div>
+</div>
+<div style="position: relative; width: 250px; height: 350px; box-sizing: border-box; border-radius: 14px; overflow: hidden; background: #FFFFFF; display: flex; flex-direction: column; box-shadow: 0 1px 3px rgba(0,0,0,0.12)">
+<svg style="position: absolute; left: 13px; top: 50px" width="14" height="16" viewBox="0 0 14 16" fill="none" stroke="#D84315" stroke-width="1.6" stroke-linejoin="round" role="img" aria-label="過熱度"><path d="M7 1c.5 2.8 4.5 4.6 4.5 8.6A4.5 4.5 0 0 1 2.5 9.6c0-1.8 1-3 2-3.8.2 1.4.9 2.2 1.8 2.5C6.6 6.4 6.2 3.6 7 1z"></path></svg>
+<div style="position: absolute; left: 16px; top: 70px; height: 222px; width: 8px; border-radius: 4px; background: #ECECEF; overflow: hidden"><div style="position: absolute; left: 0; right: 0; bottom: 0; height: 0%; background: linear-gradient(to top, #FFD54F, #FF7043 60%, #D32F2F); background-size: 8px 222px; background-position: bottom"></div></div><div title="過熱度：0 / 100 (最低：0)" style="position: absolute; z-index: 2; left: 6px; top: 46px; width: 28px; height: 250px; cursor: help"></div>
+<div style="height: 12px; background: #B3442D"></div>
+<div style="display: flex; justify-content: space-between; align-items: flex-start; padding: 10px 14px 0; font-size: 11px; color: #5A5A60">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 13px; color: #1B1B1F">NC2</span>
+<div title="「ネオコモン、新規上場」— レアリティ市況通信" style="max-width: 150px; box-sizing: border-box; background: #EEF1F5; border-radius: 4px; padding: 3px 6px; display: flex; flex-direction: column; align-items: flex-end"><div style="display: flex; align-items: center; max-width: 100%; font-size: 10px; font-weight: 700; line-height: 1.3; color: #2E3644; white-space: nowrap"><span style="flex: none">「</span><span style="overflow: hidden; text-overflow: ellipsis; min-width: 0">ネオコモン、新規上場</span><span style="flex: none">」</span></div><div style="display: flex; align-items: center; gap: 3px; font-size: 8.5px; line-height: 1.3; color: #5F6B7D; white-space: nowrap"><svg style="flex: none" width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" role="img" aria-label="市況ニュース"><rect x="1" y="1.5" width="10" height="9" rx="1"/><path d="M3 4h6M3 6h6M3 8h4"/></svg>— レアリティ市況通信</div></div>
+</div>
+<div style="flex: 1"></div>
+<div class="edge" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 56px; line-height: 1; letter-spacing: -2px; position: absolute; left: 0; right: 0; top: calc(50% - 30px); transform: translateY(-50%); text-align: center; color: #B3442D">NC2</div>
+<div style="position: absolute; left: 14px; right: 14px; top: calc(50% + 6px); font-weight: 900; font-size: 17px; text-align: center; line-height: 1.35">ネオコモン</div>
+<div style="padding: 0 14px 8px; text-align: right; font-size: 11px; font-weight: 700; line-height: 1.2; color: #5A5A60; white-space: nowrap">新進気鋭</div><div title="カードの値段：2,415&#10;順位：1,012位 (初値)" style="position: relative; background: #1B1B1F; color: #FFFFFF; padding: 10px 14px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: baseline">
+<div style="display: flex; justify-content: space-between; align-items: baseline; min-width: 0"><span style="font-size: 11px; color: #C9C9CE">相場</span><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; white-space: nowrap">1,012</span></div>
+<span style="font-weight: 700; font-size: 18px">位</span>
+<div style="display: flex; justify-content: space-between; align-items: baseline; min-width: 0"><span style="position: relative; top: 4px; margin-left: 2px; font-size: 11px; font-weight: 700; white-space: nowrap; color: #FFC857">初値</span></div>
+<span style="position: absolute; top: 4px; right: 10px; font-family: 'Space Grotesk', sans-serif; font-size: 9px; color: #8A8A90">2,415</span>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1460,"height":440}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

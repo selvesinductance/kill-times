@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>案2 電光ボード</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@700;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#FFC857}a:hover{color:#fff}
+</style>
+</helmet>
+<div style="position: relative; width: 1280px; height: 800px; overflow: hidden; background: #14151A; font-family: 'Noto Sans JP', sans-serif">
+<img src="/_blob/d9f6006ac7bfe5ba68caedcb83cdfec8" alt="トレーディングカードゲーム、でもレアリティが多すぎる" style="position: absolute; left: 0; top: 0; width: 1280px; height: 800px; object-fit: cover">
+<div style="position: absolute; left: 288px; top: 366px; width: 704px; display: flex; flex-direction: column; gap: 0px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<button type="button" style="width: 704px; height: 68px; box-sizing: border-box; border-radius: 12px; border: 0; background: #FFC857; color: #1B1B1F; font-family: inherit; font-size: 20px; font-weight: 700; cursor: pointer">つづきから</button>
+<button type="button" style="width: 704px; height: 68px; box-sizing: border-box; border-radius: 12px; border: 1.5px solid #8A8F9A; background: #1B1D23; color: #FFFFFF; font-family: inherit; font-size: 20px; font-weight: 700; cursor: pointer">はじめから</button>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

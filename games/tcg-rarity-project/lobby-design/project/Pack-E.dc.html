@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>パックの絵の案</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:"Noto Sans JP",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+</style>
+</helmet>
+<div style="min-height: 1080px; box-sizing: border-box; padding: 40px 40px 44px; background: linear-gradient(rgba(14,14,18,.62), rgba(14,14,18,.62)), #3A3B40 url('./bg-exchange-pc.jpg') center / cover no-repeat; display: flex; flex-direction: column; gap: 26px">
+  <div style="color: #FFFFFF"><b style="font-size: 28px; font-weight: 900">E 略号の雨＋裏の扇</b>
+    <p style="margin: 8px 0 0; font-size: 16px; color: #E8E8EC; line-height: 1.6">C の略号の雨に、カードの裏を扇に重ねる。タイトルは袋にもカードの裏にも入れない。「10枚入り」は四角い札。値段はボタンのすぐ上</p></div>
+  <section style="width: 360px; display: flex; flex-direction: column; align-items: center; gap: 14px">
+        <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #E8E8EC; min-height: 72px; align-self: stretch">1,111種類の略号を地いっぱいに散らし、まん中に5枚のカードの裏（タイトルの札なし）を扇に重ねる。うしろはやわらかく光らせて、扇を浮かせる</p>
+    <img src="./pack-E.png" alt="パックの案E" width="300" height="480" style="display: block; filter: drop-shadow(0 14px 22px rgba(0,0,0,.45))">
+    <div style="align-self: stretch; background: rgba(255,255,255,.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; color: #1B1B1F">
+      <div style="display: flex; align-items: baseline; gap: 8px"><b style="font-size: 16px">パック</b><span style="font-size: 13px; color: #66666E">10枚入り ・ 市場の欄での大きさ</span></div>
+      <div style="display: flex; gap: 14px; align-items: center">
+        <img src="./pack-E.png" alt="" width="86" height="138" style="display: block; flex: none; filter: drop-shadow(0 6px 10px rgba(0,0,0,.28))">
+        <span style="font-size: 14px; line-height: 1.5">どのカードも同じ出やすさ。持っているカードが出たら、価値の1割のお金に変わる。</span>
+      </div>
+      <div><b style="font-size: 24px; font-weight: 900">20,000</b> <span style="font-size: 13px; color: #66666E">1枚あたり 2,000</span></div>
+      <div style="height: 44px; border-radius: 12px; background: #FFC857; display: grid; place-items: center; font-weight: 700">買って開ける</div>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":440,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>B 次の対戦が主役（PC）</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:"Noto Sans JP",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+button{font:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="min-height: 720px; background: #24272D; color: #FFFFFF; display: flex; flex-direction: column">
+  <header style="display: flex; align-items: center; gap: 12px; padding: 14px 24px; flex-wrap: wrap">
+    <b style="font-size: 16px; font-weight: 900; margin-right: auto">レアリティ取引所</b>
+    <span style="background: #34373E; border-radius: 12px; padding: 10px 14px; font-size: 14px; color: #C9C9CE">所持金 <b style="color: #FFFFFF; font-size: 16px">10,900</b></span>
+    <span style="background: #34373E; border-radius: 12px; padding: 10px 14px; font-size: 14px; color: #C9C9CE">評価額 <b style="color: #FFFFFF; font-size: 16px">72,926</b> <b style="color: #7FD6A4">▲2,140</b></span>
+    <button aria-label="設定" style="width: 44px; height: 44px; border: 0; border-radius: 12px; background: #34373E; color: #FFFFFF; display: grid; place-items: center">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.08 4.85L10.49 1.91L13.51 1.91L13.92 4.85L15.70 5.59L18.07 3.80L20.20 5.93L18.41 8.30L19.15 10.08L22.09 10.49L22.09 13.51L19.15 13.92L18.41 15.70L20.20 18.07L18.07 20.20L15.70 18.41L13.92 19.15L13.51 22.09L10.49 22.09L10.08 19.15L8.30 18.41L5.93 20.20L3.80 18.07L5.59 15.70L4.85 13.92L1.91 13.51L1.91 10.49L4.85 10.08L5.59 8.30L3.80 5.93L5.93 3.80L8.30 5.59ZM15.2 12a3.2 3.2 0 1 1-6.4 0 3.2 3.2 0 0 1 6.4 0z"></path></svg>
+    </button>
+  </header>
+
+  <main style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 8px 24px 24px">
+    <section aria-label="次の相手" style="display: flex; align-items: center; gap: 16px; background: #F4F3EF; color: #1B1B1F; border-radius: 12px; padding: 16px 24px">
+      <div style="width: 64px; height: 64px; border-radius: 12px; background: #FFC857; display: grid; place-items: center; font-size: 40px; font-weight: 900">E</div>
+      <div>
+        <div style="font-size: 14px; color: #66666E">次の相手</div>
+        <div style="font-size: 24px; font-weight: 900; line-height: 1.2">ENTP山口</div>
+        <div style="font-size: 14px; color: #66666E">好きな系統：MBTI ・ 資産 231,700</div>
+      </div>
+    </section>
+
+    <div style="font-size: 24px; font-weight: 900; color: #9A9DA5; letter-spacing: 4px">VS</div>
+
+    <section aria-label="あなたのデッキ" style="display: flex; flex-direction: column; align-items: center; gap: 12px">
+      <div style="display: flex; justify-content: center; padding: 16px 0 8px">
+        <sc-for list="{{deck}}" as="c" hint-placeholder-count="9">
+          <div style="width: 104px; height: 146px; margin: 0 -10px; transform: rotate({{c.rot}}deg) translateY({{c.lift}}px); background: #FFFFFF; color: #1B1B1F; border-radius: 6px; box-shadow: 0 8px 20px rgba(0,0,0,.35); display: flex; flex-direction: column; overflow: hidden">
+            <div style="height: 6px; background: {{c.color}}"></div>
+            <div style="font-size: 10px; font-weight: 700; padding: 3px 6px 0">{{c.ab}}</div>
+            <div style="flex: 1; display: grid; place-items: center; font-size: 26px; font-weight: 900; color: {{c.color}}; -webkit-text-stroke: 1px #8A8A90">{{c.ab}}</div>
+            <div style="font-size: 11px; text-align: center; padding: 0 4px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{c.name}}</div>
+            <div style="background: #1B1B1F; color: #FFFFFF; font-size: 11px; font-weight: 700; padding: 4px 6px">{{c.rank}}位 <span style="color: {{c.dColor}}">{{c.d}}</span></div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="font-size: 14px; color: #C9C9CE">あなたのデッキ <b style="color: #FFFFFF; font-size: 16px">9枚</b> ・ 価値の合計 <b style="color: #FFFFFF; font-size: 16px">61,853</b></div>
+    </section>
+
+    <button style="width: 320px; height: 64px; border: 0; border-radius: 12px; background: #FFC857; color: #1B1B1F; font-size: 24px; font-weight: 900; box-shadow: 0 10px 28px rgba(0,0,0,.35)">対戦する</button>
+
+    <nav aria-label="ロビーのほかの画面" style="display: flex; gap: 12px; margin-top: 4px">
+      <sc-for list="{{tiles}}" as="t" hint-placeholder-count="4">
+        <button style="width: 112px; height: 88px; border: 0; border-radius: 12px; background: #34373E; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 16px; font-weight: 700">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg>
+          {{t.label}}
+        </button>
+      </sc-for>
+    </nav>
+    <div style="font-size: 14px; color: #C9C9CE">前の対戦：<b style="color: #FF8A80">負け</b> 0 対 3 ・ 所持金 (+900)</div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const raw = [
+      ['TCG', 'TCG、でもレアリティが多すぎる', '#FF69B4', 74, 33],
+      ['Yi', 'ヨビ', '#34495E', 82, 30],
+      ['SSRK', 'SSランク', '#F4C430', 95, 22],
+      ['ST7', '★7', '#F4C430', 243, 15],
+      ['EC', 'エラーカード', '#C0392B', 271, 15],
+      ['OCU', 'お茶の水女子大学', '#8A3B9A', 323, 27],
+      ['TRP', 'トランスペアレント', '#A9B7C0', 512, 20],
+      ['KHS', 'ハラショー', '#7E57C2', 664, 140],
+      ['1E-3', '毛', '#34495E', 711, -17]
+    ];
+    const n = raw.length;
+    const deck = raw.map(([ab, name, color, rank, d], i) => {
+      const off = i - (n - 1) / 2;
+      return { ab, name, color, rank, rot: (off * 4).toFixed(1), lift: Math.round(off * off * 2.2),
+        d: d > 0 ? '▲' + d : '▼' + (-d), dColor: d > 0 ? '#7FD6A4' : '#FF8A80' };
+    });
+    return {
+      deck,
+      tiles: [
+        { label: 'デッキ', icon: 'M4 6h16M4 12h16M4 18h10' },
+        { label: '相場', icon: 'M4 18l5-6 4 3 7-9' },
+        { label: '市場', icon: 'M5 8h14l-1 12H6L5 8zM9 8V6a3 3 0 0 1 6 0v2' },
+        { label: '結果', icon: 'M6 4h12v4a6 6 0 0 1-12 0V4zM12 14v4M8 20h8' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

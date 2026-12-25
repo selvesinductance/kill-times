@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>A 取引所の端末（スマホ）</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F4F3EF; color: #1B1B1F; font-family: 'Noto Sans JP', system-ui, sans-serif; font-variant-numeric: tabular-nums; display: flex; flex-direction: column; overflow: hidden">
+  <header style="background: #1B1B1F; color: #FFFFFF; padding: 12px 16px 14px; display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <b style="font-size: 16px; font-weight: 900">レアリティ取引所</b>
+      <span style="margin-left: auto; font-size: 14px; color: #C9C9CE">対戦 <b style="color: #FFFFFF">12回</b></span>
+      <button aria-label="設定" style="width: 44px; height: 44px; border: 0; border-radius: 12px; background: #2E2E34; color: #FFFFFF; display: grid; place-items: center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.08 4.85L10.49 1.91L13.51 1.91L13.92 4.85L15.70 5.59L18.07 3.80L20.20 5.93L18.41 8.30L19.15 10.08L22.09 10.49L22.09 13.51L19.15 13.92L18.41 15.70L20.20 18.07L18.07 20.20L15.70 18.41L13.92 19.15L13.51 22.09L10.49 22.09L10.08 19.15L8.30 18.41L5.93 20.20L3.80 18.07L5.59 15.70L4.85 13.92L1.91 13.51L1.91 10.49L4.85 10.08L5.59 8.30L3.80 5.93L5.93 3.80L8.30 5.59ZM15.2 12a3.2 3.2 0 1 1-6.4 0 3.2 3.2 0 0 1 6.4 0z"></path></svg>
+      </button>
+    </div>
+    <div style="display: flex; align-items: flex-end; gap: 16px">
+      <div>
+        <div style="font-size: 14px; color: #C9C9CE">評価額</div>
+        <div style="font-size: 40px; font-weight: 900; line-height: 1.05">72,926</div>
+      </div>
+      <div style="margin-left: auto; text-align: right">
+        <div style="font-size: 14px; font-weight: 700; color: #7FD6A4">▲ 2,140</div>
+        <div style="font-size: 14px; color: #C9C9CE">所持金 <b style="color: #FFFFFF; font-size: 16px">10,900</b></div>
+      </div>
+    </div>
+    <div style="display: flex; gap: 20px; overflow: hidden; white-space: nowrap; font-size: 14px; color: #C9C9CE; border-top: 1px solid #34343B; padding-top: 10px">
+      <span style="overflow: hidden; text-overflow: ellipsis"><b style="color: #FF8A80; margin-right: 6px">速報</b>「ピンクダイヤモンド」がバブル崩壊</span>
+      <span style="margin-left: auto; flex: none; color: #FFFFFF">ほか2件</span>
+    </div>
+  </header>
+
+  <nav aria-label="ロビーの画面" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 10px 12px 6px">
+    <button style="height: 44px; border: 0; border-radius: 12px; background: #1B1B1F; color: #FFFFFF; font-size: 16px; font-weight: 700">保有</button>
+    <button style="height: 44px; border: 0; border-radius: 12px; background: transparent; color: #1B1B1F; font-size: 16px; font-weight: 700">相場</button>
+    <button style="height: 44px; border: 0; border-radius: 12px; background: transparent; color: #1B1B1F; font-size: 16px; font-weight: 700">市場</button>
+    <button style="height: 44px; border: 0; border-radius: 12px; background: transparent; color: #1B1B1F; font-size: 16px; font-weight: 700">結果</button>
+  </nav>
+
+  <div style="display: flex; align-items: baseline; gap: 8px; padding: 6px 16px 8px">
+    <b style="font-size: 16px">デッキ 9枚</b><span style="font-size: 14px; color: #66666E">8〜100枚</span>
+    <span style="margin-left: auto; font-size: 14px; color: #66666E">順位の順</span>
+  </div>
+
+  <div style="flex: 1; min-height: 0; overflow: hidden; margin: 0 12px; background: #FFFFFF; border-radius: 12px; padding: 4px 0">
+    <sc-for list="{{deck}}" as="c" hint-placeholder-count="8">
+      <div style="display: flex; align-items: center; gap: 10px; padding: 9px 12px; background: {{c.rowBg}}">
+        <span style="width: 6px; height: 32px; border-radius: 3px; background: {{c.color}}; flex: none"></span>
+        <div style="flex: 1; min-width: 0">
+          <div style="display: flex; gap: 8px; align-items: baseline"><b style="font-size: 14px; flex: none">{{c.ab}}</b><span style="font-size: 16px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{c.name}}</span></div>
+          <div style="height: 6px; border-radius: 3px; background: #EEECE7; margin-top: 6px; width: 120px; overflow: hidden"><div style="height: 100%; width: {{c.heat}}%; background: {{c.heatColor}}"></div></div>
+        </div>
+        <div style="text-align: right; flex: none">
+          <div style="font-size: 16px; font-weight: 700">{{c.rank}}位</div>
+          <div style="font-size: 14px; font-weight: 700; color: {{c.dColor}}">{{c.d}}</div>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+
+  <footer style="padding: 12px 16px 20px; display: flex; flex-direction: column; gap: 10px; background: #FFFFFF; border-top: 1px solid #DEDCD5; margin-top: 12px">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <div style="width: 44px; height: 44px; border-radius: 12px; background: #FFC857; display: grid; place-items: center; font-size: 24px; font-weight: 900; flex: none">E</div>
+      <div style="min-width: 0">
+        <div style="font-size: 14px; color: #66666E">次の相手</div>
+        <div style="font-size: 16px; font-weight: 700">ENTP山口 <span style="font-size: 14px; font-weight: 400; color: #66666E">資産 231,700</span></div>
+      </div>
+    </div>
+    <button style="height: 56px; border: 0; border-radius: 12px; background: #FFC857; color: #1B1B1F; font-size: 16px; font-weight: 900">対戦する</button>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const deck = [
+      ['TCG', 'TCG、でもレアリティが多すぎる', '#FF69B4', 74, 33, 62],
+      ['Yi', 'ヨビ', '#34495E', 82, 30, 48],
+      ['SSRK', 'SSランク', '#F4C430', 95, 22, 78],
+      ['ST7', '★7', '#F4C430', 243, 15, 30],
+      ['EC', 'エラーカード', '#C0392B', 271, 15, 26],
+      ['OCU', 'お茶の水女子大学', '#8A3B9A', 323, 27, 20],
+      ['KHS', 'ハラショー', '#7E57C2', 664, 140, 0, true],
+      ['1E-3', '毛', '#34495E', 711, -17, 0, true]
+    ].map(([ab, name, color, rank, d, heat, hit]) => ({ ab, name, color, rank, heat, heatColor: heat >= 75 ? '#C73A3A' : '#E8590C',
+      d: d > 0 ? '▲' + d : '▼' + (-d), dColor: d > 0 ? '#178A4E' : '#C73A3A', rowBg: hit ? '#FBE3E0' : 'transparent' }));
+    return { deck };
+  }
+}
+</script>
+</body>
+</html>

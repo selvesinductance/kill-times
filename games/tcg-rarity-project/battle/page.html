@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>トレーディングカードゲーム、でもレアリティが多すぎる</title>
+<meta name="claude:search" content="トレーディングカードゲーム「レアリティが多すぎる」。昼の明るく広い取引所のフロアに置かれた、布を敷いた木のカード卓で、CPUと1対1でカードを伏せて出し合い、相場で上のレアリティを出したほうが1点の3点先取で戦う。3D空間のテーブルにカードを置き、対戦の合間にはデッキの組み直し、相場の順位表、市場とパックでの買い物ができる。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Space+Grotesk:wght@500;700&family=Noto+Serif+JP:wght@700&family=Mr+Dafoe&family=Mrs+Saint+Delafield&family=Nothing+You+Could+Do&display=swap" rel="stylesheet">
+<link rel="preload" as="script" id="three" href="<!-- THREE -->">
+<!-- CSS -->
+</head>
+<body>
+<canvas id="gl" tabindex="0" aria-label="対戦テーブル"></canvas>
+
+<div id="loading"><div><b>レアリティ取引所</b><span id="loadMsg">卓を用意しています…</span></div></div>
+
+<section id="title" class="ov hide">
+  <canvas id="tWall" aria-hidden="true"></canvas><div class="tsc"></div>
+  <div class="tbox">
+    <h1 aria-label="トレーディングカードゲーム、でもレアリティが多すぎる"><span class="t0" lang="en">A Trading Card Game, But There Are Way Too Many Rarities</span><span class="t1">TCG</span><span class="t2">トレーディングカードゲーム、</span><span class="t3">でも</span><span class="t4">レアリティが</span><span class="t5">多すぎる</span></h1>
+    <div class="acts"><button class="btn pri" id="bCont">つづきから</button><button class="btn line" id="bNew">はじめから</button><button class="btn line" id="bVs">対人モード</button></div>
+    <p id="tNg" role="status">読み込み中です…</p>
+  </div>
+</section>
+
+<section id="lobby" class="hide">
+  <aside id="lSide">
+    <b class="brand">レアリティ取引所</b>
+    <nav class="lnav" aria-label="ロビーの画面" id="lNav"></nav>
+    <div class="lstats" id="lStatsSide"></div>
+  </aside>
+  <div id="lTop"><header class="pn" id="lStatsTop"></header><button class="pn" id="lGear" aria-label="設定"></button></div>
+  <main id="lMain"></main>
+  <div id="lDock"></div>
+  <nav id="lFoot" aria-label="ロビーの画面"></nav>
+</section>
+<div id="lToast" aria-live="polite"></div>
+<div id="lStock" role="status"><button type="button" data-hush>しばらく表示しない</button><span>新しいカードが入荷されました</span></div>
+<section id="pack" class="hide" role="dialog" aria-modal="true" aria-label="パックを開ける"><p class="dTtl">ドラフト！</p><p class="ovh">パックを開ける</p><p class="pkm hide" id="pkMoney" aria-live="polite"></p><p class="ovs" id="pkSum"></p><div id="pkTear" class="hide"><canvas id="pkCv" tabindex="0" aria-label="パック。上の端を横になぞると開く。Enterキーでも開けられる"></canvas></div><div class="pkg" id="pkGrid"></div><p class="ovhint hide" id="pkHint"><svg width="20" height="16" viewBox="0 0 30 22" aria-hidden="true"><path d="M3 19 L15 4 L27 19" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>新しいカードはクリックで編成</p><div class="ovf" id="pkFoot"></div></section>
+<section id="draft" class="hide" role="dialog" aria-modal="true" aria-label="ドラフト"><p class="dTtl">ドラフト！</p><div id="dBody"><div id="dGrid" lang="ja"></div></div><div class="ovf acts3" id="dFoot"><span></span><button class="btn pri" id="dGo" disabled></button><span><button class="btn line" id="dAll">すべて選択</button></span></div></section>
+<section id="quiz" class="hide" aria-label="相場当て"><div class="qzTop"><p class="ovh">相場当て</p><div class="qzInfo" id="qzInfo"></div><button class="btn line" id="qzQuit">やめる</button></div><p class="ovs" id="qzAsk">相場で上なのはどっち？</p><div class="qzCards" id="qzCards"></div><p class="qzMsg" id="qzMsg" aria-live="polite"></p><div class="qzEnd hide" id="qzEnd"></div></section>
+
+<div id="hud" class="hide">
+  <div id="score"><span class="who">あなた</span><span id="pPts" class="pts num"></span><span class="vs">対</span><span id="cPts" class="pts num"></span><span class="who" id="cWho"></span></div>
+  <div id="msg" aria-live="polite"></div>
+  <div id="cmp" class="hide" aria-live="polite"></div>
+  <div id="guide" class="guide hide"><div class="t">出したいカードを選べ！</div></div>
+  <svg class="garw hide" viewBox="0 0 30 22" aria-hidden="true"><path d="M3 3 L15 18 L27 3" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <svg class="garw hide" viewBox="0 0 30 22" aria-hidden="true"><path d="M3 3 L15 18 L27 3" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <svg class="garw hide" viewBox="0 0 30 22" aria-hidden="true"><path d="M3 3 L15 18 L27 3" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <svg class="garw hide" viewBox="0 0 30 22" aria-hidden="true"><path d="M3 3 L15 18 L27 3" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="pileN num hide" id="pileNp"></div><div class="pileN num hide" id="pileNc"></div>
+  <div id="selHint" class="guide hide"><div class="t">もう一度クリックで出す</div><svg class="arw" viewBox="0 0 30 22" aria-hidden="true"><path d="M3 3 L15 18 L27 3" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div id="big"></div>
+  <button id="pauseBtn" aria-label="一時停止"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="3" width="4" height="14" rx="1.5"/><rect x="12" y="3" width="4" height="14" rx="1.5"/></svg></button>
+  <div id="pauseOv" class="hide"><div id="pauseBox" role="dialog" aria-modal="true" aria-labelledby="pauseTitle"><div id="pauseTitle">一時停止</div><p id="pauseText"></p><div class="acts3"><span></span><button class="btn pri" id="pauseGo">続ける</button><span><button class="btn line" id="pauseQuit">対戦を<wbr>やめる</button></span></div></div></div>
+  <div id="endBox" class="hide"><div id="endTitle"></div><div id="endSub"></div><div id="endActs"><span></span><button class="btn pri" id="toClose">次へ</button><span id="endExtra"></span></div></div>
+</div>
+
+<div id="vs" class="hide">
+  <div id="vMid" class="hide"></div>
+  <div class="vS a hide"><div class="vmsg vdk" aria-live="polite"></div><div class="vH"></div></div>
+  <div class="vS b hide"><div class="vmsg vdk" aria-live="polite"></div><div class="vH"></div></div>
+  <div id="vR" class="hide"></div>
+  <div id="vScore" class="hide"><b>1P</b><i></i><em>対</em><i></i><b>2P</b></div>
+  <button id="vPause" class="vdk hide" aria-label="一時停止"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="3" width="4" height="14" rx="1.5"/><rect x="12" y="3" width="4" height="14" rx="1.5"/></svg></button>
+  <div id="vHome" class="hide"><span></span><button class="btn pri" id="vGo">対戦する</button><button class="vdk" id="vSet" aria-label="設定"><span>設定</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"></svg></button></div>
+  <div id="vW" class="hide"></div>
+</div>
+<div id="modal" class="mod hide" role="dialog" aria-modal="true"><div class="mbox" id="mBox"></div></div>
+<!-- JS -->
+</body>
+</html>

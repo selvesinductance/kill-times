@@ -1,0 +1,133 @@
+/* 市場の吹き出し（v3.10）：ナビと同じ色の半透明（PCは黒、スマホは白。ダークでは濃い灰色）。PCはナビの右、スマホは下のナビの上（「対戦する」に重ならないように1行） */
+#lStock {
+  --sb0:rgba(27,27,31,.78); --sbt:#fff; --sbb:rgba(255,255,255,.82); position: fixed; z-index: 28; display: flex; flex-direction: column; gap: 0;
+  background: var(--sb0); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: var(--sbt); border-radius: var(--r);
+  padding: 4px 6px 10px 14px; font: 700 14px/1.4 "Noto Sans JP",sans-serif; white-space: nowrap; cursor: pointer; opacity: 0; visibility: hidden;
+  transform: scale(.9); transform-origin: -8px 22px; transition: opacity .35s,transform .35s,visibility 0s .35s;
+}
+#lStock.on { opacity: 1; visibility: visible; transform: none; transition: opacity .25s,transform .25s cubic-bezier(.2,.7,.2,1); }
+#lStock::after {
+  content: ""; position: absolute; left: -8px; top: 14px; border: 8px solid transparent; border-left: 0; border-right-color: var(--sb0);
+}
+#lStock button {
+  align-self: flex-end; min-height: 0; border: 0; background: none; color: var(--sbb); font: 400 12px/1.4 "Noto Sans JP",sans-serif;
+  text-decoration: underline; text-underline-offset: 3px; padding: 4px 8px; cursor: pointer;
+} /* ボタンの形にしない、下線の小さな文字（ユーザーの指定） */
+#lStock span { padding-right: 8px; }
+@media (hover:hover) {
+  #lStock button:hover { color: var(--sbt); }
+}
+@media (max-width:760px) {
+  #lStock {
+    --sb0:rgba(255,255,255,.84); --sbt:#1B1B1F; --sbb:#55555D; box-shadow: 0 4px 14px rgba(0,0,0,.25); flex-direction: row-reverse;
+    align-items: center; gap: 4px; height: 36px; padding: 0 4px 0 12px; transform-origin: calc(100% - var(--tail)) 44px;
+  }
+  #lStock button { align-self: stretch; }
+  #lStock span { padding: 0; }
+  @media (max-width:350px) {
+    #lStock { font-size: 12px; }
+  }
+  @media (max-width:330px) {
+    #lStock { gap: 2px; padding: 0 2px 0 10px; }
+    #lStock button { padding: 4px 5px; }
+  }
+  #lobby.dark~#lStock { --sb0:rgba(62,62,70,.88); --sbt:#fff; --sbb:rgba(255,255,255,.82); }
+  #lStock::after {
+    left: auto; right: calc(var(--tail) - 7px); top: 100%; border: 7px solid transparent; border-bottom: 0; border-top-color: var(--sb0);
+  }
+}
+.dallw { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+.dallw .chipb:disabled { opacity: .45; cursor: default; }
+/* 市場（6.9）：今日の5枚・パック・インサイダー情報・相場当て */
+.sh5 { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 12px; margin-top: 12px; }
+.shc { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; min-width: 0; }
+.shc figure { margin: 0; position: relative; border-radius: var(--rc); outline: 3px solid transparent; outline-offset: 2px; }
+.shc figure.can { cursor: pointer; }
+.shc figure.sel { outline-color: #FFC857; }
+.shc figure figcaption {
+  display: none; position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%); background: #7A4A00; color: #fff;
+  border-radius: var(--r2); padding: 2px 8px; font-size: 12px; font-weight: 700; white-space: nowrap;
+}
+.shc figure.sel figcaption { display: block; }
+.shc .nm { font-weight: 700; font-size: 14px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#lobby .shc .pr { font-size: 24px; font-weight: 900; line-height: 1.1; }
+.shc .hbsp { display: block; height: 6px; }
+.shc .bb { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.shc .btn { width: 100%; min-height: 44px !important; border-radius: var(--r); font-weight: 700; font-size: 16px; padding: 0 8px; }
+.shc .btn:disabled { opacity: .55; cursor: default; }
+.bgt { font-weight: 700; color: var(--gk); font-size: 16px; min-height: 24px; display: flex; align-items: center; }
+.shint { display: flex; align-items: center; justify-content: center; gap: 6px; color: var(--gk); font-weight: 700; font-size: 14px; }
+.sh3 { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; margin-top: 16px; }
+.sh3 .tile .btn { min-height: 48px !important; padding: 0 14px !important; border-radius: var(--r); font-weight: 700; font-size: 16px; }
+.sh3 .tile .pkp { margin-top: auto; }
+.sh3 .tile .pkp+.btn { margin-top: -4px; }
+.sh3 .tile .btn:disabled { opacity: .55; cursor: default; }
+.sh3 .tile .btn.line { background: transparent; color: var(--tx); }
+.pkp { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+#lobby .pkp b { font-size: 24px; font-weight: 900; }
+.intel { display: flex; flex-direction: column; gap: 6px; }
+.nw.ins { background: #1B1B1F; color: #fff; display: flex; align-items: center; gap: 6px; }
+.nw.ins b { color: #FFC857; margin-right: 0; flex: none; }
+.nw.ins svg { flex: none; color: #FFC857; }
+.nw.ins>span { flex: 1; min-width: 0; } /* 目のマークは文字のまん中の高さに（v2.43） */
+#lobby.dark .nw.ins { background: #000; }
+.nw em { font-style: normal; font-weight: 700; font-size: 12px; border-radius: var(--r2); padding: 1px 6px; margin-left: 6px; white-space: nowrap; }
+.nw em.ok { background: #DDF2E5; color: #0E6B3A; }
+.nw em.gs { background: #FBE1E1; color: #A32828; }
+.nw.mkn { display: flex; flex-direction: column; gap: 2px; } /* 市況ニュース：「見出し」と「— 出どころ」（v2.50） */
+.nw.mkn .hd { font-weight: 700; }
+.nw.mkn .src { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--sb); }
+.nw.mkn .src svg { flex: none; }
+@media (max-width:760px) {
+  .sh5 { grid-template-columns: minmax(0,1fr); gap: 0; margin-top: 4px; }
+  .shc { flex-direction: row; text-align: left; gap: 10px; padding: 8px 0; border-top: 1px solid var(--ln); }
+  .shc:first-child { border-top: 0; }
+  .shc .mid { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; align-items: flex-start; }
+  .shc .bb { width: 112px; flex: none; }
+  .shc .btn { font-size: 14px; }
+  #lobby .shc .pr { font-size: 16px; font-weight: 700; }
+  .sh3 { grid-template-columns: minmax(0,1fr); gap: 10px; margin-top: 10px; }
+}
+.pkimgw { position: relative; align-self: center; margin: 4px 0 2px; } /* パックの絵はまん中。説明は右下の i にカーソルを合わせると出る（v2.47） */
+.pkimg { display: block; width: 104px; height: 166px; filter: drop-shadow(0 6px 10px rgba(0,0,0,.28)); }
+.tipw { position: relative; display: inline-flex; flex: none; } /* 「i」と吹き出し（v2.47〜2.48） */
+.tipw .info {
+  width: 36px; height: 36px; min-height: 0 !important; padding: 0 !important; display: grid; place-items: center; border-radius: var(--r);
+  background: none; color: var(--sb); cursor: help;
+}
+.tipw .info:hover, .tipw .info:focus-visible { color: var(--tx); }
+.tipw .tip {
+  position: absolute; right: -8px; width: 280px; z-index: 20; background: #1B1B1F; color: #fff; border-radius: var(--r); padding: 10px 12px;
+  font-size: 14px; font-weight: 400; line-height: 1.55; text-align: left; box-shadow: 0 8px 22px rgba(0,0,0,.35); opacity: 0; visibility: hidden;
+  transition: opacity .15s,visibility .15s; pointer-events: none;
+}
+.tipw .tip.tup { bottom: calc(100% + 4px); }
+.tipw .tip.tdn { top: calc(100% + 4px); }
+.tipw .tip::after { content: ""; position: absolute; right: 20px; border: 6px solid transparent; }
+.tipw .tip.tup::after { bottom: -6px; border-bottom: 0; border-top-color: #1B1B1F; }
+.tipw .tip.tdn::after { top: -6px; border-top: 0; border-bottom-color: #1B1B1F; }
+.tipw .tip ul { margin: 0; padding-left: 1.1em; }
+.tipw:has(:focus-visible) .tip, .tipw.open .tip { opacity: 1; visibility: visible; pointer-events: auto; }
+@media (hover:hover) {
+  .tipw:hover .tip { opacity: 1; visibility: visible; pointer-events: auto; }
+}
+.tipw .tip::before { content: ""; position: absolute; left: 0; right: 0; height: 10px; }
+.tipw .tip.tup::before { bottom: -10px; }
+.tipw .tip.tdn::before { top: -10px; } /* i から吹き出しへカーソルを移すあいだに消えないように */
+.pn:has(.tipw) { position: relative; z-index: 5; } /* 吹き出しが、となりの枠の下にもぐらないように */
+.tipw .tip { scroll-margin: 10px; right: calc(-8px - var(--sx,0px)); }
+.tipw .tip::after { right: calc(20px + var(--sx,0px)); } /* --sx：左にはみ出すぶんだけ右へずらす（tipFit） */
+/* 封入率表（v3.31）：全部のレアリティを1行ずつ。中でスクロールする。高さは半端な行が見えるようにして、続きがあるとわかるように */
+.odds { color-scheme: dark; border-top: 1px solid rgba(255,255,255,.22); margin-top: 8px; padding-top: 8px; }
+.odds .h { display: flex; justify-content: space-between; font-weight: 700; }
+.odds .ls {
+  height: 228px; overflow-y: auto; overscroll-behavior: contain; margin: 4px -6px 0 0; padding-right: 6px; border-radius: var(--r2);
+  font-variant-numeric: tabular-nums;
+}
+.odds .ls div { display: flex; justify-content: space-between; gap: 12px; line-height: 24px; }
+.odds .ls b { flex: none; font-weight: 400; }
+.odds .ls span { word-break: auto-phrase; overflow-wrap: anywhere; }
+.pkinfo { position: absolute; left: calc(100% + 4px); bottom: -4px; }
+.sh3 .tile ul.bl { margin: 2px 0 0; padding-left: 1.2em; }
+#pkCv { display: block; touch-action: none; cursor: grab; outline: none; }
+#pkCv:active { cursor: grabbing; }

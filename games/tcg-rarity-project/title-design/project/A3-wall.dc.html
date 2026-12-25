@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>案3 カードの壁</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@700;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#FFC857}a:hover{color:#fff}
+</style>
+</helmet>
+<div style="position: relative; width: 1280px; height: 800px; overflow: hidden; background: #14151A; font-family: 'Noto Sans JP', sans-serif">
+<img src="/_blob/eb7519dd41d23e4b39ab012c955678ee" alt="" style="position: absolute; left: 0; top: 0; width: 1280px; height: 800px; object-fit: cover">
+<div style="position: absolute; left: 0; top: 0; width: 1280px; height: 800px; background: linear-gradient(90deg, rgba(12,12,16,.94) 0%, rgba(12,12,16,.9) 34%, rgba(12,12,16,.42) 58%, rgba(12,12,16,.18) 100%)"></div>
+<div style="position: absolute; left: 88px; top: 132px; width: 420px; display: flex; flex-direction: column; gap: 34px">
+<h1 style="margin: 0; color: #FFFFFF; font-weight: 900; font-feature-settings: 'palt'; white-space: nowrap; text-shadow: 0 2px 16px rgba(0,0,0,.45)"><span style="display: block; margin-left: -12.3px; font-size: 68.5px; line-height: 1.18">トレーディング</span><span style="display: block; margin-left: -2.8px; font-size: 71.1px; line-height: 1.18">カードゲーム、</span><span style="display: block; margin-left: -1.2px; font-size: 58.1px; line-height: 1.18">でもレアリティが</span><span style="display: block; margin-left: -5.8px; font-size: 116.0px; line-height: 1.12; color: #FFC857">多すぎる</span></h1>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<button type="button" style="width: 420px; height: 62px; box-sizing: border-box; border-radius: 12px; border: 0; background: #FFC857; color: #1B1B1F; font-family: inherit; font-size: 19px; font-weight: 700; cursor: pointer">つづきから</button>
+<button type="button" style="width: 420px; height: 62px; box-sizing: border-box; border-radius: 12px; border: 1.5px solid #FFFFFF; background: rgba(27,27,31,.72); color: #FFFFFF; font-family: inherit; font-size: 19px; font-weight: 700; cursor: pointer">はじめから</button>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

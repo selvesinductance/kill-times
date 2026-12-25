@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>演出の候補 1：印刷のミス</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:"Noto Sans JP",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+button{font:inherit;cursor:pointer}
+a{color:#7A4A00}a:hover{color:#1B1B1F}
+</style>
+</helmet>
+<div style="min-height: 1140px; box-sizing: border-box; padding: 48px; background: #D9D4CA; color: #1B1B1F; display: flex; flex-direction: column; gap: 32px">
+  <div><b style="font-size: 24px; font-weight: 900">演出の候補 1：印刷のミス</b>
+    <p style="margin: 6px 0 0; font-size: 16px">カードの見た目だけで名前どおりになるもの。絵は試作のカードの描き方そのままに、ちがうところだけ描きかえた</p></div>
+  <div style="display: grid; grid-template-columns: repeat(4, 250px); gap: 48px 56px">
+    <div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx1-normal.png" alt="誤植（ふつう）" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">ふつう（くらべる用）</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">「誤植」をふつうに印刷したとき</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx1-goshoku.png" alt="誤植" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">誤植</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">名前の字が1字ちがう（誤植 → 誤殖）</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx1-miscut.png" alt="ミスカット" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">ミスカット</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">印刷が右下にずれて、上と左にとなりのカードのはしが見える</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx1-blank.png" alt="白紙カード" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">白紙カード</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">何も印刷されていない。下の相場の帯だけは遊ぶための表示なので残す</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <div style="display: flex; gap: 10px; align-items: flex-end; height: 350px"><figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 6px"><img src="./fx1-ryomen.png" alt="表" width="120" height="168" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))"><figcaption style="font-size: 14px; font-weight: 700">表</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 6px"><img src="./fx1-ryomen.png" alt="裏（も表）" width="120" height="168" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))"><figcaption style="font-size: 14px; font-weight: 700">裏（も表）</figcaption></figure></div>
+      <div><b style="font-size: 18px">両面表</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">裏返しても表が出る</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx1-shironuke.png" alt="白抜け" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">白抜け</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">インクがのらなかったところが、白く抜けている</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <div style="display: flex; gap: 10px; align-items: flex-end; height: 350px"><figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 6px"><img src="./fx1-back.png" alt="ふつうの裏" width="120" height="168" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))"><figcaption style="font-size: 14px; font-weight: 700">ふつうの裏</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 6px"><img src="./fx1-urazure.png" alt="裏面ズレの裏" width="120" height="168" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))"><figcaption style="font-size: 14px; font-weight: 700">裏面ズレの裏</figcaption></figure></div>
+      <div><b style="font-size: 18px">裏面ズレ</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">裏の模様がずれて、白いふちが出る（表はふつう）</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx1-error.png" alt="エラーカード" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">エラーカード</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">大きな略号だけ、上下さかさまに印刷されている</p></div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1140}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

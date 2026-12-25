@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>演出の候補 6：素材・加工</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:"Noto Sans JP",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+button{font:inherit;cursor:pointer}
+a{color:#7A4A00}a:hover{color:#1B1B1F}
+</style>
+</helmet>
+<div style="min-height: 5108px; box-sizing: border-box; padding: 48px; background: #D9D4CA; color: #1B1B1F; display: flex; flex-direction: column; gap: 32px">
+  <div><b style="font-size: 24px; font-weight: 900">演出の候補 6：素材・加工</b>
+    <p style="margin: 6px 0 0; font-size: 16px">素材や加工を、そのままカードの見た目にしたもの。同じ見た目（looks.csv の @clear など）のカードでも、名前に合わせて1枚ずつちがう描き方にしてある。絵は試作のカードの描き方そのままに、ちがうところだけ描きかえた</p></div>
+  <div style="display: grid; grid-template-columns: repeat(4, 250px); gap: 48px 56px">
+    <div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx6-clear.png" alt="クリア" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">クリア</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">透明なプラスチック。刷ったところだけが見え、うしろが透ける。ふちが光る</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx6-transparent.png" alt="トランスペアレント" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">トランスペアレント</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">ほぼ完全に透けて、刷ったところだけが浮いて見える。ふちもほとんど見えない</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx6-ghost.png" alt="ゴーストレア" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">ゴーストレア</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">白く半分透けて、少しずれた残像が重なる。文字だけは濃いまま（下の帯の白い文字も濃い字に）</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx6-camo.png" alt="カモフラージュ" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">カモフラージュ</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">面が迷彩柄で、大きな略号と名前がまぎれる</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; grid-column: span 2">
+      <div style="display: flex; gap: 56px"><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img src="./fx6-lentA.png" alt="正面" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))"><figcaption style="font-size: 14px; font-weight: 700">正面</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img src="./fx6-lentB.png" alt="かたむけると" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))"><figcaption style="font-size: 14px; font-weight: 700">かたむけると</figcaption></figure></div>
+      <div><b style="font-size: 18px">レンチキュラー</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">見る角度で、色と位置が切りかわる。細いすじが入っている</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; grid-column: span 2">
+      <div style="display: flex; gap: 56px"><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img src="./fx6-glowA.png" alt="明るいところ" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))"><figcaption style="font-size: 14px; font-weight: 700">明るいところ</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img src="./fx6-glowB.png" alt="暗いところ" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))"><figcaption style="font-size: 14px; font-weight: 700">暗いところ</figcaption></figure></div>
+      <div><b style="font-size: 18px">蓄光</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">暗いところで、刷ったところが緑に光る</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; grid-column: span 2">
+      <div style="display: flex; gap: 56px"><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img src="./fx6-thermoA.png" alt="ふだん" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))"><figcaption style="font-size: 14px; font-weight: 700">ふだん</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img src="./fx6-thermoB.png" alt="さわると" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))"><figcaption style="font-size: 14px; font-weight: 700">さわると</figcaption></figure></div>
+      <div><b style="font-size: 18px">示温インク</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">指でさわったところだけ、インクの色がうすいピンクに変わる</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx6-emboss.png" alt="エンボス" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">エンボス</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">面が白一色になり、大きな略号や名前が浮き上がって見える</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx6-deboss.png" alt="デボス" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">デボス</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">面が白一色になり、大きな略号や名前がへこんで見える</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx6-rittai.png" alt="立体" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">立体</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">大きな略号が、厚みのある立体の文字</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx6-relief.png" alt="レリーフレア" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">レリーフレア</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">カード全体が、ブロンズの浮き彫りの板</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx6-wood.png" alt="ウッド" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">ウッド</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">白い面が木。木目と節があり、文字は焼きつけたよう</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx6-stone.png" alt="ストーン" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">ストーン</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">白い面が石。細かい粒と白いすじ</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx6-paper.png" alt="ペーパー" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">ペーパー</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">白い面が、繊維の見えるざらっとした紙。ふちが少しけば立っている</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx6-mist.png" alt="ミスト" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">ミスト</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">うすいもやがかかる</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx6-fog.png" alt="フォグ" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">フォグ</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">こい霧で、ほとんど見えない</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx6-haze.png" alt="ヘイズ" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">ヘイズ</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">黄色っぽいかすみがかかり、色がくすむ</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx6-foil.png" alt="ホイル" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">ホイル</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">白い面が銀色のホイルになり、虹色がうっすら</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx6-etching.png" alt="エッチングホイル" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">エッチングホイル</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">ホイルに、細い同心円の模様が彫ってある</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx6-texture.png" alt="テクスチャーホイル" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">テクスチャーホイル</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">ホイルに、細かいつぶつぶの手ざわりの模様</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx6-fullholo.png" alt="全面ホロ" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">全面ホロ</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">下の相場の帯までふくめて、全体が虹色に光る</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx6-hakuoshi.png" alt="箔押し" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">箔押し</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">大きな略号と名前が、金の箔</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx6-kinpaku.png" alt="金箔" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">金箔</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">金箔のかけらが、カードのあちこちに散っている</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx6-ginpaku.png" alt="銀箔" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">銀箔</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">銀箔のかけらが、カードのあちこちに散っている</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx6-metal.png" alt="メタル" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">メタル</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">金属の板。細いヘアラインと、四すみにびょう</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx6-borderless.png" alt="ボーダーレス" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">ボーダーレス</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">上の色の帯（ふち）がない</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx6-fullart.png" alt="フルアート" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">フルアート</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">面全体がカードの色でぬられ、大きな略号が白く大きく</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx6-extart.png" alt="拡張アート" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">拡張アート</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">大きな略号が大きくなり、ゲージやふちまではみ出す</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx6-wakuchigai.png" alt="枠違い" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">枠違い</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">上の色の帯のかわりに、まわりを太い枠でかこむ</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx6-kyuwaku.png" alt="旧枠" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">旧枠</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">このゲームの前のカードのデザイン（試作で見送った「名前が主役型」）。名前の帯・何もないイラスト枠・銀の丸に略号が2か所</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx6-shinwaku.png" alt="新枠" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">新枠</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">角がもっと丸く、色の帯が左の縦に。相場の帯が浮いた札になる</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx6-miraiwaku.png" alt="未来枠" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">未来枠</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">角を切り落とした暗い札に、光る線とマス目。大きな略号は光る線だけ</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx6-showcase.png" alt="ショーケース" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">ショーケース</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">金のかざり枠でかこまれている</p></div>
+    </div><div style="display: flex; flex-direction: column; gap: 12px; width: 250px">
+      <img src="./fx6-iga.png" alt="異画" width="250" height="350" style="display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28))">
+      <div><b style="font-size: 18px">異画（おまけ）</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5">候補のリストにはなかったが、同じ仲間なので足した。大きな略号（このゲームのカードの絵にあたる）が、ちがう書体で描かれている</p></div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":5108}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

@@ -16,11 +16,11 @@ SPELLING = {
  'コレクターズレア': 'Collectors', 'ミレニアムレア': 'Millennium', 'レインボーレア': 'Rainbow', 'オーロラレア': 'Aurora',
  # 3-2
  'ホイル': 'Foil', 'エッチングホイル': 'Etching Foil', 'テクスチャーホイル': 'Texture Foil', 'ラメ': 'Lame',
- 'エンボス': 'Emboss', 'デボス': 'Deboss', 'クリア': 'Clear', 'メタル': 'Metal', 'レンチキュラー': 'Lenticular',
+ 'エンボスレア': 'Emboss', 'デボスレア': 'Deboss', 'クリアレア': 'Clear', 'メタルレア': 'Metal', 'レンチキュラーレア': 'Lenticular',
  'ジャンボサイズ': 'Jumbo Size', 'ミニサイズ': 'Mini Size', 'ボーダーレス': 'Borderless', 'フルアート': 'Full Art',
  'ショーケース': 'Showcase', '全面ホロ': 'Full Holo', '木製カード': 'Wooden Card', '布製カード': 'Cloth Card',
- '示温インク': 'Thermochromic Ink', '拡張アート': 'Extended Art', 'サイン入り': 'Signed', '箔押しサイン': 'Foil Signature',
- '直筆サイン': 'Autograph', 'シリアルナンバー入り': 'Serial Numbered',
+ '示温インクレア': 'Thermochromic Ink', '拡張アート': 'Extended Art', 'サイン入りレア': 'Signed', '箔押しサインレア': 'Foil Signature',
+ '直筆サインレア': 'Autograph', 'シリアルナンバー入り': 'Serial Numbered',
  # 4-1
  'マジック': 'Magic', 'レジェンダリー': 'Legendary', 'ユニーク': 'Unique', 'セット': 'Set', 'エキゾチック': 'Exotic',
  'アーティファクト': 'Artifact', 'レリック': 'Relic', 'ヘアルーム': 'Heirloom', 'ディヴァイン': 'Divine',
@@ -48,7 +48,7 @@ SPELLING = {
  'トレビアン': 'Tres Bien', 'マニフィーク': 'Magnifique', 'ハラショー': 'Khorosho', 'ベリッシモ': 'Bellissimo',
  'ヴンダーバー': 'Wunderbar',
  # 5, 6
- 'グレー': 'Gray', 'ピンク': 'Pink', 'ウッド': 'Wood', 'ストーン': 'Stone', 'ブロンズ': 'Bronze', 'スチール': 'Steel',
+ 'グレー': 'Gray', 'ピンク': 'Pink', 'ウッドレア': 'Wood', 'ストーンレア': 'Stone', 'ブロンズ': 'Bronze', 'スチール': 'Steel',
  'ローズゴールド': 'Rose Gold', 'ホワイトゴールド': 'White Gold', 'ミスリル': 'Mithril', 'アダマンタイト': 'Adamantite',
  'オリハルコン': 'Orichalcum', 'ダマスカス': 'Damascus', 'ダイヤモンド': 'Diamond', 'ブラックダイヤモンド': 'Black Diamond',
  'ピンクダイヤモンド': 'Pink Diamond', 'ルビー': 'Ruby', 'サファイア': 'Sapphire', 'エメラルド': 'Emerald',
@@ -61,8 +61,8 @@ SPELLING = {
  'ファイア': 'Fire', 'ウォーター': 'Water', 'ウインド': 'Wind', 'アース': 'Earth', 'エーテル': 'Ether',
  # 9, 10
  'グランプリ': 'Grand Prix', 'プチレア': 'Petit', 'アウトレット': 'Outlet', 'フリーサイズ': 'Free Size',
- 'ジェムミント': 'Gem Mint', 'ミント': 'Mint', 'ニアミント': 'Near Mint', 'エクセレント': 'Excellent',
- 'ベリーグッド': 'Very Good', 'グッド': 'Good', 'フェア': 'Fair', 'グラン・クリュ': 'Grand Cru', 'プルミエ・クリュ': 'Premier Cru',
+ 'ジェムミントレア': 'Gem Mint', 'ミントレア': 'Mint', 'ニアミントレア': 'Near Mint', 'エクセレント': 'Excellent',
+ 'ベリーグッド': 'Very Good', 'グッド': 'Good', 'フェアレア': 'Fair', 'グラン・クリュ': 'Grand Cru', 'プルミエ・クリュ': 'Premier Cru',
  'ヴィラージュ': 'Village', 'レジョナル': 'Regional', 'アリーナ最前': 'Arena Front Row',
  'エコノミー': 'Economy', 'プレミアムエコノミー': 'Premium Economy', 'ビジネス': 'Business', 'ファースト': 'First',
  'スイート': 'Suite', 'スタンダード': 'Standard', 'スーペリア': 'Superior', 'デラックスルーム': 'Deluxe Room',
@@ -75,7 +75,7 @@ SPELLING = {
  'プロ': 'Pro', 'プロマックス': 'Pro Max', 'エンタープライズ': 'Enterprise', 'アルファ版': 'Alpha Version',
  'ベータ版': 'Beta Version', 'ナイトリービルド': 'Nightly Build',
  # 11
- 'プロモ': 'Promo', 'ファーストエディション': 'First Edition', 'アンリミテッド': 'Unlimited', 'プロトタイプ': 'Prototype',
+ 'プロモレア': 'Promo', 'ファーストエディション': 'First Edition', 'アンリミテッド': 'Unlimited', 'プロトタイプ': 'Prototype',
  'テストプリント': 'Test Print', 'エラーカード': 'Error Card', 'ミスカット': 'Miscut', '白紙カード': 'Blank Card',
  '開発者サイン': 'Developer Signature',
  # 12
